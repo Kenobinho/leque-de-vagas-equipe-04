@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"          // um arquivo no projeto: zero serviço para subir
+  url      = env("DATABASE_URL")
+}
+
+model Vaga {
+  id              String   @id @default(uuid())
+  titulo          String
+  empresa         String
+  empresaSlug     String
+  area            String
+  senioridade     String
+  local           String
+  aceitaIniciante Boolean  @default(false)
+  descricao       String
+  criadaEm        DateTime @default(now())   // o banco carimba; ninguém manda
+}
