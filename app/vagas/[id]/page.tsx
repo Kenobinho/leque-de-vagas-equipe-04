@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!vaga) return { title: "Vaga não encontrada · Leque de Vagas" };
 
   return {
-    title: `\({vaga.titulo} ·\){vaga.empresa}`,
+    title: `${vaga.titulo} · ${vaga.empresa}`,
     description: vaga.descricao.slice(0, 150),
   };
 }
