@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import { Empresa } from "@/lib/tipos";
+import Link from "next/link";
 import AbasDaEmpresa from "@/components/AbasDaEmpresa";
-import FormularioEdicao from "./FormularioEdicao";
+import { buscarEmpresa, listarEmpresas } from "@/lib/api";
 
 type Props = {
     params: Promise<{
@@ -9,16 +9,9 @@ type Props = {
     }>;
 };
 
-async function buscarEmpresa(slug: string) {
-
-    const resposta = await fetch("https://raw.githubusercontent.com/Kenobinho/leque-de-vagas-equipe-04/refs/heads/empresas-fetch/dados/empresas.json", {
-        next: { revalidate: 60, tags: ["empresas"] }
-    });
-
-    if (!resposta.ok) return null;
-
-    const empresas = await resposta.json();
-    return empresas.find((e: Empresa) => e.slug === slug);
+export async function generateStaticParams() {
+    const empresas = await listarEmpresas();
+    return empresas.map((empresa) => ({ slug: empresa.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -49,11 +42,11 @@ export default async function PerfilDaEmpresa({ params }: Props) {
         <main>
             <h1>{empresa.nome}</h1>
             <p>{empresa.sobre}</p>
-            <a href={empresa.site} target="_blank" rel="noreferrer">
-                Visitar site da empresa
-            </a>
+            <div style={{ display: "flex", gap: "16px", marginBottom: "24px" }}>
+                <a href={empresa.site} target="_blank" rel="noreferrer">Visitar site da empresa</a>
+                <Link href={`/empresas/${empresa.slug}/editar`}>Editar perfil</Link>
+            </div>
 
-            <FormularioEdicao sobreAtual={empresa.sobre} />
             <AbasDaEmpresa sobre={empresa.sobre} />
         </main>
     );

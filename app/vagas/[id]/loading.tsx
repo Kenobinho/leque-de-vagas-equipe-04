@@ -1,14 +1,16 @@
-export default function CarregandoVaga() {
-    return (
-        <div className="p-6 max-w-2xl mx-auto text-white animate-pulse space-y-4">
-            {/* Esqueleto simula a estrutura real da página */}
-            <div className="h-8 bg-zinc-800 rounded w-3/4"></div>
-            <div className="h-4 bg-zinc-800 rounded w-1/2"></div>
-            <div className="h-20 bg-zinc-800 rounded w-full"></div>
-            <div className="border-t border-zinc-800 pt-8 mt-8">
-                <div className="h-6 bg-zinc-800 rounded w-1/3 mb-4"></div>
-                <div className="h-40 bg-zinc-800 rounded w-full"></div>
-            </div>
+export default function CarregandoDetalheDaVaga() {
+  return (
+    <section className="space-y-6" aria-hidden="true">
+      <div className="h-5 w-36 rounded bg-superficie motion-safe:animate-pulse" />
+      <div className="space-y-4 rounded-xl border border-borda bg-superficie p-6">
+        <div className="flex gap-2">
+          <div className="h-6 w-20 rounded-full bg-borda motion-safe:animate-pulse" />
+          <div className="h-6 w-16 rounded-full bg-borda motion-safe:animate-pulse" />
         </div>
-    );
+        <div className="h-9 w-3/4 rounded-lg bg-borda motion-safe:animate-pulse" />
+        <div className="h-5 w-1/2 rounded bg-borda motion-safe:animate-pulse" />
+        <div className="h-32 rounded-lg bg-borda motion-safe:animate-pulse" />
+      </div>
+    </section>
+  );
 }
