@@ -3,6 +3,11 @@ import type { Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
 const API =
   "https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04";
 
+// Revalidação de 60 segundos para as vagas (Frente 4 · Aula 04):
+// Vagas abrem e encerram ao longo do dia, então não podem ficar horas desatualizadas,
+// mas também não exigem consulta em tempo real a cada acesso. Com 60s evitamos
+// sobrecarregar a fonte externa e garantimos atualização em até 1 minuto no pior caso.
+
 /* ─── LER ───────────────────────────────────────────────────────────────── */
 async function ler<T>(caminho: string, etiqueta: string): Promise<T | undefined> {
   const resposta = await fetch(`${API}${caminho}`, {
