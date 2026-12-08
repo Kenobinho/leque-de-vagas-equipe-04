@@ -20,3 +20,19 @@ export const EsquemaDoLogin = z.object({
 export const EsquemaDeArquivar = z.object({
   id: z.string().min(1),
 });
+
+
+export const EsquemaDaCandidatura = z.object({
+  nome: z.string().trim().min(1, "O nome é obrigatório."),
+
+  email: z
+    .email("Informe um e-mail válido."),
+
+  habilidades: z
+    .array(
+      z.string().trim().min(1, "A habilidade não pode ficar vazia.")
+    )
+    .min(1, "Adicione pelo menos uma habilidade.")
+    .max(20, "Você pode adicionar até 20 habilidades."),
+});
+

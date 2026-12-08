@@ -26,3 +26,10 @@ export function podeArquivar(
 export function podeEditarEmpresa(quem: Quem | null, slug: string): boolean {
   return quem?.papel === "empresa" && quem.empresaSlug === slug;
 }
+
+/** Candidatar-se a uma vaga: só pessoas com papel de candidata. */
+export function podeCandidatar(
+  quem: Quem | null,
+): quem is Quem & { papel: "candidata" } {
+  return quem?.papel === "candidata";
+}

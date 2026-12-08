@@ -1,4 +1,4 @@
-import type { Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
+import type { Candidatura, Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
 
 const API =
   "https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04";
@@ -98,6 +98,20 @@ export async function guardarEmpresa(slug: string, empresa: Omit<Empresa, "slug"
 
 export async function listarVagasDoAutor(autorId: string): Promise<Vaga[]> {
   return (await ler<Vaga[]>(`/vagas?autor=${encodeURIComponent(autorId)}`, "vagas")) ?? [];
+}
+
+
+/* ─── FRENTE 3 · CANDIDATURAS ──────────────────────────────────────────── */
+
+export async function guardarCandidatura(
+  vagaId: string,
+  candidatura: Omit<Candidatura, "id" | "vagaId" | "enviadaEm">,
+) {
+  return gravar<Candidatura>(
+    "POST",
+    `/vagas/${encodeURIComponent(vagaId)}/candidaturas`,
+    candidatura,
+  );
 }
 
 /* ─── O LOGIN ───────────────────────────────────────────────────────────── */
