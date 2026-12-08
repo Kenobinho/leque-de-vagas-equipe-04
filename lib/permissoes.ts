@@ -23,7 +23,6 @@ export function podeArquivar(
   return quem !== null && vaga.autorId === quem.id;
 }
 
-/** Editar a empresa: só quem fala por ela. */
 export function podeEditarEmpresa(quem: Quem | null, slug: string): boolean {
   return quem?.papel === "empresa" && quem.empresaSlug === slug;
 }

@@ -12,7 +12,6 @@ export type Vaga = {
   publicadaEm: string;
   arquivada: boolean;
   autorId: string | null;
-  // usados pelo mural e pelos filtros; a API ainda não devolve
   modalidade?: string;
   beneficios?: string[];
   faixaSalarial?: string;
