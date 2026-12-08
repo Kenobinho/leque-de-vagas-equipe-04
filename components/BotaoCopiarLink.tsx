@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Botao from "@/components/ui/Botao";
 
 export default function BotaoCopiarLink() {
   const [copiado, setCopiado] = useState(false);
@@ -12,20 +13,8 @@ export default function BotaoCopiarLink() {
   };
 
   return (
-    <button 
-      onClick={copiarLink} 
-      style={{
-        backgroundColor: "#27272a",
-        color: "#e4e4e7",
-        fontSize: "12px",
-        padding: "8px 16px",
-        borderRadius: "8px",
-        fontWeight: "bold",
-        border: "none",
-        cursor: "pointer"
-      }}
-    >
+    <Botao variante="secundario" onClick={copiarLink}>
       {copiado ? "✓ Link copiado" : "Copiar link"}
-    </button>
+    </Botao>
   );
 }
