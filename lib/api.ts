@@ -1,8 +1,7 @@
 import type { Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
 
-
 const API =
-  "https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/NOME-DA-EQUIPE";
+  "https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04";
 
 /* ─── LER ───────────────────────────────────────────────────────────────── */
 async function ler<T>(caminho: string, etiqueta: string): Promise<T | undefined> {
@@ -91,6 +90,14 @@ export async function listarEmpresas(): Promise<Empresa[]> {
 
 export async function buscarEmpresa(slug: string): Promise<Empresa | undefined> {
   return ler<Empresa>(`/empresas/${encodeURIComponent(slug)}`, "empresas");
+}
+
+export async function guardarEmpresa(slug: string, empresa: Omit<Empresa, "slug">) {
+  return gravar<Empresa>("PUT", `/empresas/${encodeURIComponent(slug)}`, empresa);
+}
+
+export async function listarVagasDoAutor(autorId: string): Promise<Vaga[]> {
+  return (await ler<Vaga[]>(`/vagas?autor=${encodeURIComponent(autorId)}`, "vagas")) ?? [];
 }
 
 /* ─── O LOGIN ───────────────────────────────────────────────────────────── */
