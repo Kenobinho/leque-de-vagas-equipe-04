@@ -16,3 +16,8 @@ Um componente é uma partícula de código que é integrada ao sistema, de acord
 * **Página 404 (`app/not-found.tsx`):** Exibida automaticamente quando o usuário tenta acessar uma rota ou vaga inexistente.
 * **Carregamento (`app/loading.tsx`):** Estado visual de espera (*loading*) enquanto as páginas são renderizadas.
 * **Tratamento de Erros (`app/error.tsx`):** *Error Boundary* cliente para capturar falhas inesperadas e permitir tentar novamente via botão.
+
+## 🔄 Cache e Atualização dos Dados (Frente 4)
+
+* As vagas são buscadas externamente via `lib/api.ts` com `revalidate: 60` (ISR).
+* **No pior caso, uma vaga nova leva até 60 segundos para aparecer no site publicado** após ser adicionada na fonte de dados (o próximo acesso depois desse intervalo dispara a revalidação em segundo plano).
