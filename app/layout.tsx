@@ -5,18 +5,20 @@ import Rodape from "@/components/Rodape";
 
 export const metadata: Metadata = {
   title: "Leque de Vagas",
-  description: "Portal de oportunidades da equipe",
+  description: "Vagas de tecnologia para quem está migrando de carreira",
 };
 
-export default function RootLayout({  children,}: Readonly<{  children: React.ReactNode;}>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="pt-BR">
-      <body className="antialiased bg-[#0a0a0a] text-gray-200 min-h-screen">
+      <body className="min-h-screen bg-fundo text-principal antialiased">
         <Cabecalho />
-        <main className="p-8">
-          {children}
-        </main>
-        <Rodape /> 
+        <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
+        <Rodape />
       </body>
     </html>
   );
