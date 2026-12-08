@@ -1,15 +1,15 @@
-"use client";   // ← obrigatório aqui. explicação na aula 03
+"use client";
 
-interface ErrorProps {
-  error: Error & { digest?: string };
-  retry: () => void;
-}
+import Botao from "@/components/ui/Botao";
 
-export default function Error({ error, retry }: ErrorProps) {
+export default function ErroNasVagas({ reset }: { reset: () => void }) {
   return (
-    <div>
-      <h2>Algo deu errado nas vagas</h2>
-      <button onClick={() => retry()}>Tentar de novo</button>
-    </div>
+    <section className="space-y-4 rounded-xl border border-borda bg-superficie p-6">
+      <h1>Não foi possível carregar ou salvar a vaga</h1>
+      <p className="text-suave">
+        O servidor não respondeu como esperado. Tente novamente em alguns instantes.
+      </p>
+      <Botao onClick={reset}>Tentar de novo</Botao>
+    </section>
   );
 }

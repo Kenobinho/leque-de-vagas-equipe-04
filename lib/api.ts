@@ -1,24 +1,19 @@
-import type { Vaga, Empresa } from "@/lib/tipos";
-
-const FONTE =
-  "https://raw.githubusercontent.com/Kenobinho/leque-de-vagas-equipe-04/refs/heads/vagas/dados";
+import type { Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
 
 const API =
   "https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04";
 
-const CACHE_VAGAS = { next: { revalidate: 60, tags: ["vagas"] } };
-
+/* ─── LER ───────────────────────────────────────────────────────────────── */
 async function ler<T>(caminho: string, etiqueta: string): Promise<T | undefined> {
   const resposta = await fetch(`${API}${caminho}`, {
     next: { revalidate: 60, tags: [etiqueta] },
   });
-
   if (resposta.status === 404) return undefined;
   if (!resposta.ok) throw new Error(`GET ${caminho} respondeu ${resposta.status}`);
-
   return resposta.json();
 }
 
+/* ─── GRAVAR ────────────────────────────────────────────────────────────── */
 export type Gravou<T> =
   | { ok: true; dado: T }
   | { ok: false; status: number; erros: Record<string, string>; mensagem: string };
@@ -33,16 +28,12 @@ async function gravar<T>(
     headers: { "Content-Type": "application/json" },
     body: corpo === undefined ? undefined : JSON.stringify(corpo),
   });
-
   if (resposta.status >= 500) {
     throw new Error(`${metodo} ${caminho} respondeu ${resposta.status}`);
   }
-
   if (resposta.status === 204) return { ok: true, dado: null as T };
-
   const lido = await resposta.json();
   if (resposta.ok) return { ok: true, dado: lido };
-
   return {
     ok: false,
     status: resposta.status,
@@ -51,20 +42,47 @@ async function gravar<T>(
   };
 }
 
+/* ─── FRENTE 1 · VAGAS ──────────────────────────────────────────────────── */
+
 export async function listarVagas(): Promise<Vaga[]> {
-  const resposta = await fetch(`${FONTE}/vagas.json`, CACHE_VAGAS);
-
-  if (!resposta.ok) {
-    throw new Error(`vagas.json respondeu ${resposta.status}`);
-  }
-
-  return resposta.json();
+  return (await ler<Vaga[]>("/vagas", "vagas")) ?? [];
 }
 
 export async function buscarVaga(id: string): Promise<Vaga | undefined> {
-  const vagas = await listarVagas();
-  return vagas.find((vaga) => vaga.id === id);
+  return ler<Vaga>(`/vagas/${encodeURIComponent(id)}`, "vagas");
 }
+
+/** Quem dá o id, a data e o nome da empresa é a API: por isso ela devolve a vaga criada. */
+export async function guardarVaga(vaga: VagaNova, autorId: string) {
+  return gravar<Vaga>("POST", "/vagas", { ...vaga, autorId });
+}
+
+/** (aula 10) O PUT manda a vaga inteira: o que a API guarda é o que o formulário mostrou. */
+export async function trocarVaga(id: string, vaga: VagaNova) {
+  return gravar<Vaga>("PUT", `/vagas/${encodeURIComponent(id)}`, vaga);
+}
+
+/** (aula 10) Responde 204, sem corpo. As candidaturas da vaga, quem apaga junto é a API. */
+export async function apagarVaga(id: string) {
+  return gravar<null>("DELETE", `/vagas/${encodeURIComponent(id)}`);
+}
+
+/** (aula 10 · frente 1) O caminho de volta: o mesmo PATCH, com false. */
+export async function desarquivarVaga(id: string) {
+  return gravar<Vaga>("PATCH", `/vagas/${encodeURIComponent(id)}`, { arquivada: false });
+}
+
+/** (aula 10 · frente 1) As arquivadas de UMA pessoa. Sem o filtro, a API só manda as abertas. */
+export async function listarArquivadasDoAutor(autorId: string): Promise<Vaga[]> {
+  return (
+    (await ler<Vaga[]>(
+      `/vagas?autor=${encodeURIComponent(autorId)}&arquivada=true`,
+      "vagas",
+    )) ?? []
+  );
+}
+
+/* ─── FRENTE 2 · EMPRESAS (leituras) ────────────────────────────────────── */
 
 export async function listarEmpresas(): Promise<Empresa[]> {
   return (await ler<Empresa[]>("/empresas", "empresas")) ?? [];
@@ -80,4 +98,24 @@ export async function guardarEmpresa(slug: string, empresa: Omit<Empresa, "slug"
 
 export async function listarVagasDoAutor(autorId: string): Promise<Vaga[]> {
   return (await ler<Vaga[]>(`/vagas?autor=${encodeURIComponent(autorId)}`, "vagas")) ?? [];
+}
+
+/* ─── O LOGIN ───────────────────────────────────────────────────────────── */
+
+export async function conferirLogin(
+  email: string,
+  senha: string,
+): Promise<Pessoa | null> {
+  const gravou = await gravar<Pessoa>("POST", "/sessoes", { email, senha });
+  return gravou.ok ? gravou.dado : null;
+}
+
+/** Sem cache: o papel de alguém pode mudar, e o painel precisa saber no próximo clique. */
+export async function buscarPessoa(id: string): Promise<Pessoa | null> {
+  const resposta = await fetch(`${API}/pessoas/${encodeURIComponent(id)}`, {
+    cache: "no-store",
+  });
+  if (resposta.status === 404) return null;
+  if (!resposta.ok) throw new Error(`GET /pessoas/${id} respondeu ${resposta.status}`);
+  return resposta.json();
 }

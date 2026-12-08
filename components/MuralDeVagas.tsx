@@ -46,7 +46,7 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
     if (nivelSelecionado && vaga.senioridade.toLowerCase() !== nivelSelecionado.toLowerCase()) {
       return false;
     }
-    if (modalidadesSelecionadas.length > 0 && !modalidadesSelecionadas.includes(vaga.modalidade)) {
+    if (modalidadesSelecionadas.length > 0 && !modalidadesSelecionadas.includes(vaga.modalidade ?? "")) {
       return false;
     }
     if (apenasUrgencia && !vaga.urgencia) {
