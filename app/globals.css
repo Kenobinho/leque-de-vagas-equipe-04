@@ -423,15 +423,15 @@
 
   /* Frente 4 - Filtros e Mural */
   .filtros-card {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borda);
+    border-radius: 6px;
     padding: 24px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
     gap: 20px;
-    color: #111827;
+    color: var(--color-principal);
     font-family: inherit;
   }
   .filtros-cabecalho {
@@ -443,13 +443,13 @@
   .filtros-titulo-principal {
     font-size: 1.125rem;
     font-weight: 800;
-    color: #111827;
+    color: var(--color-principal);
     letter-spacing: -0.02em;
   }
   .filtros-btn-limpar {
     background: none;
     border: none;
-    color: #2563eb;
+    color: var(--color-marca);
     font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
@@ -458,13 +458,13 @@
     transition: background-color 0.2s ease;
   }
   .filtros-btn-limpar:hover {
-    background-color: #eff6ff;
+    background-color: var(--color-fundo);
     text-decoration: underline;
   }
   .filtros-btn-limpar-pequeno {
     background: none;
     border: none;
-    color: #2563eb;
+    color: var(--color-marca);
     font-size: 0.75rem;
     font-weight: 600;
     cursor: pointer;
@@ -481,12 +481,12 @@
   .filtros-rotulo-campo {
     font-size: 0.8125rem;
     font-weight: 700;
-    color: #374151;
+    color: var(--color-suave);
   }
   .filtros-titulo-secao {
     font-size: 0.9375rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--color-principal);
     letter-spacing: -0.01em;
   }
   .filtros-linha-titulo {
@@ -499,41 +499,41 @@
     font-weight: 600;
     padding: 2px 8px;
     border-radius: 9999px;
-    background-color: #f3f4f6;
-    color: #1f2937;
-    border: 1px solid #e5e7eb;
+    background-color: var(--color-fundo);
+    color: var(--color-principal);
+    border: 1px solid var(--color-borda);
   }
   .filtros-input-texto {
     width: 100%;
     padding: 10px 14px;
-    background-color: #f9fafb;
-    border: 1px solid #d1d5db;
-    border-radius: 10px;
+    background-color: var(--color-fundo);
+    border: 1px solid var(--color-borda-campo);
+    border-radius: 6px;
     font-size: 0.875rem;
-    color: #111827;
+    color: var(--color-principal);
     outline: none;
     transition: all 0.2s ease;
   }
   .filtros-input-texto:focus {
-    background-color: #ffffff;
-    border-color: #111827;
-    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.1);
+    background-color: var(--color-superficie);
+    border-color: var(--color-marca);
+    box-shadow: 0 0 0 2px var(--color-foco);
   }
   .filtros-slider {
     width: 100%;
     height: 6px;
-    background-color: #e5e7eb;
+    background-color: var(--color-borda);
     border-radius: 4px;
     outline: none;
     cursor: pointer;
-    accent-color: #111827;
+    accent-color: var(--color-marca);
   }
   .filtros-slider-legendas {
     display: flex;
     justify-content: space-between;
     font-size: 0.6875rem;
     font-weight: 600;
-    color: #9ca3af;
+    color: var(--color-suave);
   }
   .filtros-input-moeda {
     display: flex;
@@ -544,20 +544,20 @@
   .filtros-cifrao {
     font-size: 0.875rem;
     font-weight: 700;
-    color: #4b5563;
+    color: var(--color-suave);
   }
   .filtros-input-numero {
     flex: 1;
     padding: 8px 12px;
-    background-color: #ffffff;
-    border: 1px solid #d1d5db;
-    border-radius: 8px;
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-borda-campo);
+    border-radius: 6px;
     font-size: 0.875rem;
-    color: #111827;
+    color: var(--color-principal);
     outline: none;
   }
   .filtros-input-numero:focus {
-    border-color: #111827;
+    border-color: var(--color-marca);
   }
   .filtros-lista-opcoes {
     display: flex;
@@ -576,18 +576,18 @@
   .filtros-radio {
     width: 16px;
     height: 16px;
-    accent-color: #111827;
+    accent-color: var(--color-marca);
     cursor: pointer;
   }
   .filtros-texto-opcao {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #374151;
+    color: var(--color-suave);
     transition: color 0.15s ease;
   }
   .filtros-checkbox-item:hover .filtros-texto-opcao,
   .filtros-radio-item:hover .filtros-texto-opcao {
-    color: #000000;
+    color: var(--color-principal);
   }
   .filtros-linha-radios {
     display: flex;
@@ -599,7 +599,7 @@
   }
   .filtros-divisor {
     border: 0;
-    border-top: 1px solid #f3f4f6;
+    border-top: 1px solid var(--color-borda);
     margin: 0;
   }
   .mural-grid {
@@ -626,9 +626,9 @@
    =================================================== */
 
 .mural-vazio {
-  background-color: #18181b;
-  border: 1px solid #27272a;
-  border-radius: 12px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borda);
+  border-radius: 6px;
   padding: 48px 24px;
   text-align: center;
   display: flex;
@@ -640,13 +640,13 @@
 .mural-vazio-titulo {
   font-size: 1.125rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--color-principal);
   margin: 0;
 }
 
 .mural-vazio-texto {
   font-size: 0.875rem;
-  color: #a1a1aa;
+  color: var(--color-suave);
   margin: 0;
   max-width: 420px;
   line-height: 1.5;
@@ -657,15 +657,15 @@
   padding: 8px 18px;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #ffffff;
-  background-color: #27272a;
-  border: 1px solid #3f3f46;
-  border-radius: 8px;
+  color: var(--color-principal);
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borda);
+  border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .mural-vazio-botao:hover {
-  background-color: #3f3f46;
-  border-color: #52525b;
+  background-color: var(--color-borda);
+  border-color: var(--color-borda);
 }
