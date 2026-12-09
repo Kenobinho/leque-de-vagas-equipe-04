@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Vaga } from "@/lib/tipos";
 import Filtros from "./Filtros";
+import CardDeVaga from "./CardDeVaga";
 
 interface MuralDeVagasProps {
   vagas: Vaga[];
@@ -139,44 +139,11 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
               </button>
             </div>
           ) : (
-            visiveis.map((vaga) => (
-              <article
-                key={vaga.id}
-                className="group rounded-xl border border-zinc-800 bg-zinc-900 p-5 shadow-md transition-all hover:border-zinc-600"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <h2 className="m-0 text-xl font-bold text-white">
-                    <Link
-                      href={`/vagas/${vaga.id}`}
-                      className="text-white no-underline transition-colors hover:text-blue-400"
-                    >
-                      {vaga.titulo}
-                    </Link>
-                  </h2>
-                  {vaga.aceitaIniciante && (
-                    <span className="shrink-0 rounded-full border border-emerald-800/50 bg-emerald-950/40 px-2.5 py-0.5 text-xs text-emerald-400">
-                      Aceita iniciante
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-2 mb-0 flex flex-wrap items-center gap-2 text-sm text-gray-400">
-                  <span className="font-medium text-gray-200">
-                    {vaga.empresa}
-                  </span>
-                  · {vaga.area} · {vaga.senioridade} · {vaga.local}
-                </p>
-
-                {vaga.publicadaEm && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/60 pt-3">
-                    <span className="font-mono text-xs text-zinc-400">
-                      Publicada em{" "}
-                      {new Date(vaga.publicadaEm).toLocaleDateString("pt-BR")}
-                    </span>
-                  </div>
-                )}
-              </article>
-            ))
+            <ul className="grid gap-4 lg:grid-cols-2">
+              {visiveis.map((vaga) => (
+                <CardDeVaga key={vaga.id} vaga={vaga} />
+              ))}
+            </ul>
           )}
         </div>
       </div>
