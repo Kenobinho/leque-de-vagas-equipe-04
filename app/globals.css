@@ -112,38 +112,25 @@
 /* formulários sem classe: mesmo desenho do Campo */
 @layer base {
   form:not([class]) {
-    display: grid;
-    gap: --spacing(3);
-    max-width: 28rem;
+    @apply grid max-w-md gap-3;
   }
 
   form:not([class]) div {
-    display: grid;
-    gap: --spacing(1);
+    @apply grid gap-1;
   }
 
   form:not([class]) input:not([type="hidden"], [type="checkbox"]) {
-    border: 1px solid var(--color-borda-campo);
-    border-radius: var(--radius-md);
-    background: var(--color-superficie);
-    padding: --spacing(2.5) --spacing(3);
+    @apply rounded-md border border-borda-campo bg-superficie px-3 py-2.5;
   }
 
   button:not([class]) {
-    justify-self: start;
-    border: 1px solid var(--color-borda-campo);
-    border-radius: var(--radius-md);
-    padding: --spacing(2) --spacing(4);
-    font-weight: var(--font-weight-medium);
-    cursor: pointer;
+    @apply cursor-pointer justify-self-start rounded-md border border-borda-campo px-4 py-2 font-medium;
   }
 }
 
-/* apagar não pode parecer o botão principal */
+/* apagar não pode parecer o botão principal (fora das camadas para vencer o Botao) */
 .apagar button {
-  border: 1px solid var(--color-erro);
-  background: transparent;
-  color: var(--color-erro);
+  @apply border border-erro bg-transparent text-erro;
 }
 
 @layer components {
