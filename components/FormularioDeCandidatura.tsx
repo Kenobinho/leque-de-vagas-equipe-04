@@ -1,107 +1,121 @@
 "use client";
 
-import { useState, type SubmitEvent } from "react";
-
+import { useActionState, useState } from "react";
+import BotaoDeEnviar from "@/components/BotaoDeEnviar";
+import { enviarCandidatura } from "@/app/vagas/[id]/acoes";
+import { ESTADO_INICIAL } from "@/lib/tipos";
 
 export default function FormularioDeCandidatura({
   tituloDaVaga,
+  vagaId,
 }: {
   tituloDaVaga: string;
+  vagaId: string;
 }) {
-
-  const [nome, setNome] = useState("");
-  const [email, setEmail] = useState("");
   const [rascunho, setRascunho] = useState("");
   const [habilidades, setHabilidades] = useState<string[]>([]);
-  const [enviada, setEnviada] = useState(false);
 
-  const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const emailValido = regexEmail.test(email.trim());
-  const podeEnviar = nome !== "" && emailValido && habilidades.length > 0;
+  const acaoComVaga = enviarCandidatura.bind(null, vagaId);
+
+  const [estado, formAction] = useActionState(
+    acaoComVaga,
+    ESTADO_INICIAL,
+  );
 
   function adicionarHabilidade() {
-    if (rascunho !== "") {
-      setHabilidades([...habilidades, rascunho]);
-      setRascunho("");
+    const habilidade = rascunho.trim();
+
+    if (habilidade === "") {
+      return;
     }
+
+    if (habilidades.length >= 20) {
+      return;
+    }
+
+    setHabilidades([...habilidades, habilidade]);
+    setRascunho("");
   }
 
   function removerHabilidade(indexParaRemover: number) {
-  const listaFiltrada = habilidades.filter((_, index) => index !== indexParaRemover);
-  setHabilidades(listaFiltrada);
-}
+    const listaFiltrada = habilidades.filter(
+      (_, index) => index !== indexParaRemover,
+    );
 
-  function enviarFormulario(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setEnviada(true);
+    setHabilidades(listaFiltrada);
   }
 
-  if (enviada === true) {
+  if (estado.ok) {
     return (
-        <div className="sucesso">
-            <h2>Candidatura enviada!</h2>
-            <p>Nome: {nome}</p>
-            <p>E-mail: {email}</p>
-            <p>Vaga: {tituloDaVaga}</p>
-            <p>Total de habilidades: {habilidades.length}</p>
-
-            <button type="button" onClick={() => setEnviada(false)}>
-            Corrigir alguma coisa
-            </button>
-        </div>
+      <div className="sucesso">
+        <h2>Candidatura enviada!</h2>
+        <p>{estado.mensagem}</p>
+        <p>Vaga: {tituloDaVaga}</p>
+      </div>
     );
   }
 
   return (
-    <form onSubmit={enviarFormulario}>
-        <h3>Candidatar-se para: {tituloDaVaga}</h3>
+    <form action={formAction}>
+      <h3>Candidatar-se para: {tituloDaVaga}</h3>
+
+      <div>
+        <label htmlFor="habilidade">
+          Adicionar habilidades:
+        </label>
 
         <div>
-            <label>Nome completo:</label>
-            <input
+          <input
+            id="habilidade"
             type="text"
-            value={nome}
-            onChange={(e) => setNome(e.target.value)}
-            />
+            name="habilidades"
+            value={rascunho}
+            onChange={(e) => setRascunho(e.target.value)}
+            placeholder="Ex.: JavaScript"
+          />
+
+          <button
+            type="button"
+            onClick={adicionarHabilidade}
+            disabled={habilidades.length >= 20}
+          >
+            Adicionar na lista
+          </button>
         </div>
 
-        <div>
-            <label>Seu e-mail:</label>
-            <input
-            type="text"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            />
-        </div>
+        <ul>
+          {habilidades.map((item, index) => (
+            <li key={`${item}-${index}`}>
+              {item}
 
-        <div>
-            <label>Adicionar habilidades:</label>
-            <div>
-                <input
-                    type="text"
-                    value={rascunho}
-                    onChange={(e) => setRascunho(e.target.value)}
-                />
-                <button type="button" onClick={adicionarHabilidade}>
-                    Adicionar na lista
-                </button>
-            </div>
+              <input
+                type="hidden"
+                name="habilidades"
+                value={item}
+              />
 
-            <ul>
-            {habilidades.map((item, index) => (
-                <li key={index}>
-                {item}{" "}
-                <button type="button" onClick={() => removerHabilidade(index)}>
-                    X
-                </button>
-                </li>
-            ))}
-            </ul>
-        </div>
+              <button
+                type="button"
+                onClick={() => removerHabilidade(index)}
+              >
+                Remover
+              </button>
+            </li>
+          ))}
+        </ul>
 
-        <button type="submit" disabled={!podeEnviar}>
-            Enviar candidatura
-        </button>
+        {estado.erros.habilidades && (
+          <p role="alert">{estado.erros.habilidades}</p>
+        )}
+      </div>
+
+      {estado.mensagem && (
+        <p role="alert">{estado.mensagem}</p>
+      )}
+
+      <BotaoDeEnviar>
+        Enviar candidatura
+      </BotaoDeEnviar>
     </form>
   );
 }

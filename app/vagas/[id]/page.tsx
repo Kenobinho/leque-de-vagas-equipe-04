@@ -75,7 +75,7 @@ export default async function PaginaDaVaga({ params }: Props) {
       
         <section className="border-t border-borda pt-8 mt-8">
           <h2 className="text-xl font-bold mb-4">Candidatar-se a esta vaga</h2>
-          <FormularioDeCandidatura tituloDaVaga={vaga.titulo} />
+          <FormularioDeCandidatura tituloDaVaga={vaga.titulo} vagaId={vaga.id} />
         </section>
       </article>
     </section>
