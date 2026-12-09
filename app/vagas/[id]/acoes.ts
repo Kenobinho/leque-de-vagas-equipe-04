@@ -1,7 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { buscarVaga, guardarCandidatura } from "@/lib/api";
+import { guardarCandidatura } from "@/lib/api";
 import { EsquemaDaCandidatura } from "@/lib/esquemas";
 import { porCampo, valoresDe } from "@/lib/formulario";
 import { podeCandidatar } from "@/lib/permissoes";
@@ -13,58 +13,29 @@ export async function enviarCandidatura(
   estadoAnterior: Estado,
   dados: FormData,
 ): Promise<Estado> {
-  // 1. Primeira operação: valida as habilidades recebidas.
-  // Ignora campos vazios, inclusive o campo de texto sem preenchimento.
-  const analiseHabilidades = EsquemaDaCandidatura
-    .pick({ habilidades: true })
-    .safeParse({
-      habilidades: dados
-        .getAll("habilidades")
-        .filter(
-          (item): item is string =>
-            typeof item === "string" && item.trim() !== "",
-        ),
-    });
-
-  const valores = valoresDe(dados);
-
-  if (!analiseHabilidades.success) {
-    return {
-      ok: false,
-      erros: porCampo(analiseHabilidades.error),
-      valores,
-    };
-  }
-
-  // 2. Identifica a pessoa pela sessão.
+  // 1. Identifica quem está tentando se candidatar.
   const quem = await usuarioAtual();
 
   if (!podeCandidatar(quem)) {
     return {
       ok: false,
       erros: {},
-      valores,
-      mensagem: "Somente pessoas candidatas podem se candidatar.",
+      valores: {},
+      mensagem: "Entre como candidata para se candidatar.",
     };
   }
 
-  // 3. Confere se a vaga existe e está disponível.
-  const vaga = await buscarVaga(vagaId);
+  // 2. Recupera os valores do formulário.
+  const valores = valoresDe(dados);
 
-  if (!vaga || vaga.arquivada) {
-    return {
-      ok: false,
-      erros: {},
-      valores,
-      mensagem: "Esta vaga não está disponível para candidaturas.",
-    };
-  }
-
-  // 4. Valida o objeto completo com os dados da sessão.
+  // 3. Valida a vaga e as habilidades.
   const analise = EsquemaDaCandidatura.safeParse({
-    nome: quem.nome,
-    email: quem.email,
-    habilidades: analiseHabilidades.data.habilidades,
+    vagaId,
+    habilidades: dados
+      .getAll("habilidades")
+      .map(String)
+      .map((habilidade) => habilidade.trim())
+      .filter((habilidade) => habilidade !== ""),
   });
 
   if (!analise.success) {
@@ -75,14 +46,15 @@ export async function enviarCandidatura(
     };
   }
 
-  // 5. Envia a candidatura para a API.
-  const gravou = await guardarCandidatura(vagaId, {
+  // 4. Monta a candidatura com os dados da sessão.
+  const gravou = await guardarCandidatura(analise.data.vagaId, {
     pessoaId: quem.id,
-    nome: analise.data.nome,
-    email: analise.data.email,
+    nome: quem.nome,
+    email: quem.email,
     habilidades: analise.data.habilidades,
   });
 
+  // 5. Trata os erros retornados pela API.
   if (!gravou.ok) {
     return {
       ok: false,
@@ -92,13 +64,13 @@ export async function enviarCandidatura(
     };
   }
 
-  // 6. Atualiza o cache das candidaturas.
+  // 6. Atualiza os dados armazenados em cache.
   updateTag("candidaturas");
 
   return {
     ok: true,
     erros: {},
     valores: {},
-    mensagem: "Sua candidatura foi enviada com sucesso!",
+    mensagem: "Candidatura enviada!",
   };
 }

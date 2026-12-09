@@ -21,12 +21,8 @@ export const EsquemaDeArquivar = z.object({
   id: z.string().min(1),
 });
 
-
 export const EsquemaDaCandidatura = z.object({
-  nome: z.string().trim().min(1, "O nome é obrigatório."),
-
-  email: z
-    .email("Informe um e-mail válido."),
+  vagaId: z.string().min(1, "A vaga é obrigatória."),
 
   habilidades: z
     .array(
