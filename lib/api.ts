@@ -1,4 +1,4 @@
-import type { Candidatura, CandidaturaComVaga, Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
+import type { Candidatura, CandidaturaComVaga, Empresa, Numero, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
 
 const API =
   "https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04";
@@ -139,6 +139,15 @@ export async function apagarCandidatura(id: string) {
     "DELETE",
     `/candidaturas/${encodeURIComponent(id)}`,
   );
+}
+
+/* ─── FRENTE 4 · NÚMEROS ────────────────────────────────────────────────── */
+
+/** A API conta e devolve apenas os totais: nenhuma vaga atravessa a rede para virar contagem. */
+export async function buscarNumeros(): Promise<Numero> {
+  const numeros = await ler<Numero>("/numeros", "vagas");
+  if (!numeros) throw new Error("GET /numeros respondeu 404");
+  return numeros;
 }
 
 /* ─── O LOGIN ───────────────────────────────────────────────────────────── */

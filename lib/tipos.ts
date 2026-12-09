@@ -54,6 +54,14 @@ export type CandidaturaComVaga = Candidatura & {
   vaga: Pick<Vaga, "id" | "titulo" | "empresa">;
 };
 
+export type Numero = {
+  total: number;
+  aceitamIniciante: number;
+  arquivadas: number;
+  porArea: Record<string, number>;
+  porSenioridade: Record<string, number>;
+};
+
 export type Estado = {
   ok: boolean;
   erros: Record<string, string>;
