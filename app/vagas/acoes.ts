@@ -5,14 +5,20 @@ import { EsquemaDeArquivar } from "@/lib/esquemas";
 import { podeArquivar } from "@/lib/permissoes";
 import { usuarioAtual } from "@/lib/sessao";
 
-/* (frente 4) Arquiva a vaga na API e invalida a etiqueta "vagas" para atualizar
-   tanto a listagem quanto os números do catálogo sem recarregar a página.
-   A checagem de dono (podeArquivar) entra quando /entrar e /painel estiverem no ar. */
+/* (aula 07 · frente 4) Só quem publicou a vaga pode arquivá-la.
+   O id escondido no formulário só diz QUAL vaga, nunca SE PODE: buscamos a vaga
+   na API para conferir o autorId contra quem está na sessão. */
 export async function arquivar(dados: FormData) {
   const analise = EsquemaDeArquivar.safeParse(Object.fromEntries(dados));
   if (!analise.success) return;
 
-  await arquivarVaga(analise.data.id);
+  const [quem, vaga] = await Promise.all([
+    usuarioAtual(),
+    buscarVaga(analise.data.id),
+  ]);
+  if (!vaga || !podeArquivar(quem, vaga)) return;
+
+  await arquivarVaga(vaga.id);
   updateTag("vagas");
 }
 

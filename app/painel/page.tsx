@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import BotaoDeApagar from "@/components/BotaoDeApagar";
+import BotaoDeEnviar from "@/components/BotaoDeEnviar";
+import { arquivar, desarquivar } from "@/app/vagas/acoes";
 import { apagar } from "@/app/vagas/[id]/editar/acoes";
 
 import {
@@ -137,6 +139,14 @@ export default async function PainelPage() {
                   <Link href={`/vagas/${vaga.id}/editar`}>
                     Editar vaga
                   </Link>
+
+                  <form action={arquivar}>
+                    <input type="hidden" name="id" value={vaga.id} />
+                    <BotaoDeEnviar enviando="Arquivando…">
+                      Arquivar
+                    </BotaoDeEnviar>
+                  </form>
+
                   <BotaoDeApagar
                     acao={apagar.bind(null, vaga.id)}
                     pergunta={`Apagar "${vaga.titulo}"? As candidaturas dela vão junto.`}
@@ -164,6 +174,13 @@ export default async function PainelPage() {
                   <Link href={`/vagas/${vaga.id}`}>
                     Visualizar vaga
                   </Link>
+
+                  <form action={desarquivar}>
+                    <input type="hidden" name="id" value={vaga.id} />
+                    <BotaoDeEnviar enviando="Desarquivando…">
+                      Desarquivar
+                    </BotaoDeEnviar>
+                  </form>
                 </li>
               ))}
             </ul>
