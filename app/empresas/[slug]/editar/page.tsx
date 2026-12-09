@@ -1,44 +1,50 @@
-import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { listarEmpresas, listarVagas } from "@/lib/api";
+import { buscarEmpresa } from "@/lib/api";
+import { podeEditarEmpresa } from "@/lib/permissoes";
+import { usuarioAtual } from "@/lib/sessao";
+import FormularioEdicao from "./FormularioEdicao";
 
-export const metadata: Metadata = {
-    title: "Empresas · Leque de Vagas",
+type Props = {
+    params: Promise<{
+        slug: string;
+    }>;
 };
 
-export default async function EmpresasPage() {
-    const [empresas, vagas] = await Promise.all([
-        listarEmpresas(),
-        listarVagas(),
+export default async function EditarEmpresa({ params }: Props) {
+    const { slug } = await params;
+    const [quem, empresa] = await Promise.all([
+        usuarioAtual(),
+        buscarEmpresa(slug),
     ]);
+
+    if (!quem) {
+        redirect("/entrar");
+    }
+
+    if (!empresa) {
+        notFound();
+    }
+
+    if (!podeEditarEmpresa(quem, slug)) {
+        return (
+            <main className="mx-auto max-w-3xl px-4 py-8">
+                <h1>Acesso negado</h1>
+                <p className="text-erro">
+                    Só quem fala pela {empresa.nome} edita este perfil.
+                </p>
+                <Link href={`/empresas/${empresa.slug}`}>Voltar ao perfil</Link>
+            </main>
+        );
+    }
 
     return (
         <main className="mx-auto max-w-3xl px-4 py-8">
-            <h1>Empresas</h1>
-            <ul className="grid gap-3">
-                {empresas.map((empresa) => {
-                    const quantas = vagas.filter(
-                        (vaga) => vaga.empresaSlug === empresa.slug,
-                    ).length;
-
-                    return (
-                        <li
-                            key={empresa.slug}
-                            className="rounded-xl border border-borda transition-colors hover:border-borda-campo"
-                        >
-                            <Link
-                                href={`/empresas/${empresa.slug}`}
-                                className="block px-4 py-3.5 no-underline"
-                            >
-                                <span className="font-semibold">{empresa.nome}</span>
-                                <span className="block text-sm text-suave">
-                                    {quantas === 1 ? "1 vaga aberta" : `${quantas} vagas abertas`}
-                                </span>
-                            </Link>
-                        </li>
-                    );
-                })}
-            </ul>
+            <Link href="/painel" className="text-sm text-suave">
+                ← Voltar ao painel
+            </Link>
+            <h1>Editar perfil de {empresa.nome}</h1>
+            <FormularioEdicao empresa={empresa} />
         </main>
     );
 }

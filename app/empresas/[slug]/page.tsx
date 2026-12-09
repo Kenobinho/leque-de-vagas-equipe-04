@@ -1,9 +1,6 @@
-import { notFound, redirect } from "next/navigation";
-import Link from "next/link";
-import { buscarEmpresa } from "@/lib/api";
-import { podeEditarEmpresa } from "@/lib/permissoes";
-import { usuarioAtual } from "@/lib/sessao";
-import FormularioEdicao from "./editar/FormularioEdicao";
+import { notFound } from "next/navigation";
+import AbasDaEmpresa from "@/components/AbasDaEmpresa";
+import { buscarEmpresa, listarEmpresas, listarVagas } from "@/lib/api";
 
 type Props = {
     params: Promise<{
@@ -11,40 +8,45 @@ type Props = {
     }>;
 };
 
-export default async function EditarEmpresa({ params }: Props) {
-    const { slug } = await params;
-    const [quem, empresa] = await Promise.all([
-        usuarioAtual(),
-        buscarEmpresa(slug),
-    ]);
+export async function generateStaticParams() {
+    const empresas = await listarEmpresas();
+    return empresas.map((empresa) => ({ slug: empresa.slug }));
+}
 
-    if (!quem) {
-        redirect("/entrar");
+export async function generateMetadata({ params }: Props) {
+    const { slug } = await params;
+    const empresa = await buscarEmpresa(slug);
+
+    if (!empresa) {
+        return {
+            title: "Empresa não encontrada",
+            description: "A empresa que você está procurando não foi encontrada.",
+        };
     }
+
+    return {
+        title: `${empresa.nome} · Leque de Vagas`,
+        description: empresa.sobre,
+    };
+}
+
+export default async function PerfilDaEmpresa({ params }: Props) {
+    const { slug } = await params;
+    const [empresa, todasAsVagas] = await Promise.all([
+        buscarEmpresa(slug),
+        listarVagas(),
+    ]);
 
     if (!empresa) {
         notFound();
     }
 
-    if (!podeEditarEmpresa(quem, slug)) {
-        return (
-            <main className="mx-auto max-w-3xl px-4 py-8">
-                <h1>Acesso negado</h1>
-                <p className="text-erro">
-                    Só quem fala pela {empresa.nome} edita este perfil.
-                </p>
-                <Link href={`/empresas/${empresa.slug}`}>Voltar ao perfil</Link>
-            </main>
-        );
-    }
+    const vagas = todasAsVagas.filter((vaga) => vaga.empresaSlug === empresa.slug);
 
     return (
         <main className="mx-auto max-w-3xl px-4 py-8">
-            <Link href="/painel" className="text-sm text-suave">
-                ← Voltar ao painel
-            </Link>
-            <h1>Editar perfil de {empresa.nome}</h1>
-            <FormularioEdicao empresa={empresa} />
+            <h1>{empresa.nome}</h1>
+            <AbasDaEmpresa empresa={empresa} vagas={vagas} />
         </main>
     );
 }
