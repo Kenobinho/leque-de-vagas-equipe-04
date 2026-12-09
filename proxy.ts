@@ -8,5 +8,5 @@ export default auth((pedido) => {
 });
 
 export const config = {
-  matcher: ["/vagas/nova", "/vagas/:id/editar", "/painel"],
+  matcher: ["/vagas/nova","/vagas/:id/editar","/empresas/:slug/editar","/painel",],
 };

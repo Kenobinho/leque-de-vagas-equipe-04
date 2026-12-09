@@ -1,7 +1,9 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import AbasDaEmpresa from "@/components/AbasDaEmpresa";
-import { buscarEmpresa, listarEmpresas } from "@/lib/api";
+import { buscarEmpresa } from "@/lib/api";
+import { podeEditarEmpresa } from "@/lib/permissoes";
+import { usuarioAtual } from "@/lib/sessao";
+import FormularioEdicao from "./editar/FormularioEdicao";
 
 type Props = {
     params: Promise<{
@@ -9,45 +11,40 @@ type Props = {
     }>;
 };
 
-export async function generateStaticParams() {
-    const empresas = await listarEmpresas();
-    return empresas.map((empresa) => ({ slug: empresa.slug }));
-}
-
-export async function generateMetadata({ params }: Props) {
+export default async function EditarEmpresa({ params }: Props) {
     const { slug } = await params;
-    const empresa = await buscarEmpresa(slug);
+    const [quem, empresa] = await Promise.all([
+        usuarioAtual(),
+        buscarEmpresa(slug),
+    ]);
 
-    if (!empresa) {
-        return {
-            title: "Empresa não encontrada",
-            description: "A empresa que você está procurando não foi encontrada."
-        };
+    if (!quem) {
+        redirect("/entrar");
     }
-
-    return {
-        title: `${empresa.nome} - Leque de Vagas`,
-        description: empresa.sobre
-    };
-}
-export default async function PerfilDaEmpresa({ params }: Props) {
-    const { slug } = await params;
-    const empresa = await buscarEmpresa(slug);
 
     if (!empresa) {
         notFound();
     }
 
-    return (
-        <main>
-            <h1>{empresa.nome}</h1>
-            <p>{empresa.sobre}</p>
-            <div style={{ display: "flex", gap: "16px", marginBottom: "24px" }}>
-                <a href={empresa.site} target="_blank" rel="noreferrer">Visitar site da empresa</a>
-                <Link href={`/empresas/${empresa.slug}/editar`}>Editar perfil</Link>
-            </div>
+    if (!podeEditarEmpresa(quem, slug)) {
+        return (
+            <main className="mx-auto max-w-3xl px-4 py-8">
+                <h1>Acesso negado</h1>
+                <p className="text-erro">
+                    Só quem fala pela {empresa.nome} edita este perfil.
+                </p>
+                <Link href={`/empresas/${empresa.slug}`}>Voltar ao perfil</Link>
+            </main>
+        );
+    }
 
-            <AbasDaEmpresa sobre={empresa.sobre} />
+    return (
+        <main className="mx-auto max-w-3xl px-4 py-8">
+            <Link href="/painel" className="text-sm text-suave">
+                ← Voltar ao painel
+            </Link>
+            <h1>Editar perfil de {empresa.nome}</h1>
+            <FormularioEdicao empresa={empresa} />
         </main>
     );
 }

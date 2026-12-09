@@ -1,26 +1,44 @@
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { buscarEmpresa } from "@/lib/api";
-import FormularioEdicao from "./FormularioEdicao";
+import { listarEmpresas, listarVagas } from "@/lib/api";
 
-type Props = {
-    params: Promise<{
-        slug: string;
-    }>;
+export const metadata: Metadata = {
+    title: "Empresas · Leque de Vagas",
 };
 
-export default async function EditarEmpresa({ params }: Props) {
-    const { slug } = await params;
-    const empresa = await buscarEmpresa(slug);
-
-    if (!empresa) {
-        notFound();
-    }
+export default async function EmpresasPage() {
+    const [empresas, vagas] = await Promise.all([
+        listarEmpresas(),
+        listarVagas(),
+    ]);
 
     return (
-        <main>
-            <Link href={`/empresas/${empresa.slug}`}>← Voltar ao perfil</Link>
-            <FormularioEdicao empresa={empresa} />
+        <main className="mx-auto max-w-3xl px-4 py-8">
+            <h1>Empresas</h1>
+            <ul className="grid gap-3">
+                {empresas.map((empresa) => {
+                    const quantas = vagas.filter(
+                        (vaga) => vaga.empresaSlug === empresa.slug,
+                    ).length;
+
+                    return (
+                        <li
+                            key={empresa.slug}
+                            className="rounded-xl border border-borda transition-colors hover:border-borda-campo"
+                        >
+                            <Link
+                                href={`/empresas/${empresa.slug}`}
+                                className="block px-4 py-3.5 no-underline"
+                            >
+                                <span className="font-semibold">{empresa.nome}</span>
+                                <span className="block text-sm text-suave">
+                                    {quantas === 1 ? "1 vaga aberta" : `${quantas} vagas abertas`}
+                                </span>
+                            </Link>
+                        </li>
+                    );
+                })}
+            </ul>
         </main>
     );
 }

@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import BotaoDeApagar from "@/components/BotaoDeApagar";
+import { apagar } from "@/app/vagas/[id]/editar/acoes";
 
 import {
   listarCandidaturasDaPessoa,
@@ -135,6 +137,13 @@ export default async function PainelPage() {
                   <Link href={`/vagas/${vaga.id}/editar`}>
                     Editar vaga
                   </Link>
+                  <BotaoDeApagar
+                    acao={apagar.bind(null, vaga.id)}
+                    pergunta={`Apagar "${vaga.titulo}"? As candidaturas dela vão junto.`}
+                    enviando="Apagando…"
+                  >
+                    Apagar
+                  </BotaoDeApagar>
                 </li>
               ))}
             </ul>
