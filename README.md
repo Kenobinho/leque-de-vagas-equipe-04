@@ -2,7 +2,7 @@
 
 Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está migrando de carreira filtra as que aceitam iniciante e se candidata ali mesmo. Projeto do curso Introdução ao Next.js (NickDev, 2026.2).
 
-- **No ar:** https://SEU-PROJETO.vercel.app
+- **No ar:** https://leque-de-vagas-equipe-04.vercel.app
 - **Os dados:** API do Leque de Vagas (`https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04`)
 
 ## A equipe
@@ -15,6 +15,30 @@ Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está 
 | Arthur             | 4 · Busca e números      | O mural, os filtros na URL, os números, arquivar, desistir      |
 
 Um componente é uma partícula de código que é integrada ao sistema, de acordo com sua função original, trazendo praticidade e fluidez ao código, além de facilitar o trabalho de refatoração do código, visto que um único componente pode ser usado inúmeras vezes no nosso código sem que precisemos repeti-lo uma única vez. Assim, não precisamos dar 'CTRL + F' para procurar código quebrado que precisa ser corrigido.
+
+## Rodar na sua máquina
+
+Precisa do Node 20 ou mais novo.
+
+```bash
+npm ci
+cp .env.example .env.local
+npm run dev
+```
+
+Abra o `.env.local` e preencha o `AUTH_SECRET`. Gere um com `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`. Ele não vai para o Git; na Vercel, fica em Settings → Environment Variables. O `AUTH_TRUST_HOST` só serve para o `npm start` na sua máquina.
+
+Para entrar, use as contas de exemplo da API (senha `leque1234`): `ana@exemplo.com` publica pela Aurora Tech, `bruno@exemplo.com` pela Nuvem Rosa e `carla@exemplo.com` é candidata. Também dá para criar uma conta em `/cadastro`.
+
+## As regras de negócio
+
+As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A tela usa para decidir o que mostrar e a Server Action usa a mesma função para decidir se faz. A API não tem login: se a ação não conferir, a regra não existe. A tabela completa está no `PERMISSOES.md`.
+
+- Só a conta de empresa publica vaga, e sempre pela empresa dela.
+- Só quem publicou a vaga edita, arquiva, desarquiva e apaga.
+- Só candidata se candidata.
+- Só quem fala por uma empresa edita o perfil dela: o Bruno abre `/empresas/aurora-tech/editar` e é recusado.
+- Vaga sem dono (`autorId: null`) não é alterada pelo site.
 
 ## 🗺️ Rotas da Aplicação
 
