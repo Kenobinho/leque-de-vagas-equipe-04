@@ -44,3 +44,20 @@ Um componente é uma partícula de código que é integrada ao sistema, de acord
 
 - As vagas são buscadas externamente via `lib/api.ts` com `revalidate: 60` (ISR).
 - **No pior caso, uma vaga nova leva até 60 segundos para aparecer no site publicado** após ser adicionada na fonte de dados (o próximo acesso depois desse intervalo dispara a revalidação em segundo plano).
+
+## 🎨 O design do projeto
+
+Todas as cores do projeto são definidas como tokens semânticos no `@theme` do `app/globals.css` (Tailwind CSS 4), adaptando-se automaticamente ao tema claro e escuro do sistema (`prefers-color-scheme`) sem JavaScript nem classes fixas de paleta:
+
+| Token                    | Para que serve                                        | Tema Claro | Tema Escuro |
+| :----------------------- | :---------------------------------------------------- | :--------: | :---------: |
+| `--color-fundo`          | Fundo principal da página                             | `#ffffff`  | `#09090b`   |
+| `--color-superficie`     | Cartões, painéis laterais e blocos destacados         | `#f4f4f5`  | `#18181b`   |
+| `--color-borda`          | Divisórias e bordas sutis de cartões                  | `#e4e4e7`  | `#27272a`   |
+| `--color-borda-campo`    | Bordas de inputs, chips e botões secundários (>= 3:1) | `#71717a`  | `#71717a`   |
+| `--color-principal`      | Títulos, textos principais e fundo de controles ativos| `#18181b`  | `#fafafa`   |
+| `--color-suave`          | Subtítulos, contagens e metadados secundários         | `#52525b`  | `#a1a1aa`   |
+| `--color-sucesso`        | Texto do selo de iniciante e mensagens positivas      | `#166534`  | `#bbf7d0`   |
+| `--color-sucesso-fundo`  | Fundo do selo de iniciante e avisos de confirmação    | `#dcfce7`  | `#14532d`   |
+| `--color-erro`           | Mensagens de erro de validação e ações destrutivas    | `#be123c`  | `#fda4af`   |
+| `--color-foco`           | Anel de foco visível na navegação por teclado         | `#6d28d9`  | `#a78bfa`   |
