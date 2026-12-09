@@ -1,15 +1,18 @@
-import { listarVagas } from "@/lib/api";
+import { buscarNumeros } from "@/lib/api";
 
 export default async function NumerosDoCatalogo() {
-  const vagas = await listarVagas();
-  const iniciantes = vagas.filter((vaga) => vaga.aceitaIniciante).length;
+  const numeros = await buscarNumeros();
 
   return (
-    <p className="mt-2 flex h-6 items-center text-sm text-zinc-400">
+    <p className="mt-2 flex h-6 items-center text-sm text-suave">
       <span>
-        <strong className="font-semibold text-white">{vagas.length}</strong>{" "}
-        {vagas.length === 1 ? "vaga" : "vagas"} ·{" "}
-        <strong className="font-semibold text-white">{iniciantes}</strong>{" "}
+        <strong className="font-semibold text-principal">
+          {numeros.total}
+        </strong>{" "}
+        {numeros.total === 1 ? "vaga aberta" : "vagas abertas"} ·{" "}
+        <strong className="font-semibold text-principal">
+          {numeros.aceitamIniciante}
+        </strong>{" "}
         aceitam quem está começando
       </span>
     </p>
