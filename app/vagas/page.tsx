@@ -12,12 +12,14 @@ export const metadata: Metadata = {
 
 export default function ListaDeVagas() {
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4">
+    <div className="mx-auto max-w-6xl py-4">
       <div className="mb-8">
-        <p className="text-xs text-gray-400 uppercase tracking-widest font-semibold mb-1">
+        <p className="mb-1 text-xs font-semibold tracking-widest text-suave uppercase">
           Oportunidades Abertas
         </p>
-        <h1 className="text-3xl font-extrabold text-white">Vagas Disponíveis</h1>
+        <h1 className="m-0 text-3xl font-extrabold text-principal">
+          Vagas Disponíveis
+        </h1>
 
         <Suspense fallback={<NumerosEsqueleto />}>
           <NumerosDoCatalogo />
