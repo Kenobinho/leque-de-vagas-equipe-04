@@ -44,6 +44,43 @@
     }
   }
 
+  /* o botão de tema só inverte o que o sistema pediu: sem JavaScript e sem cookie */
+  :root:has(#tema:checked) {
+    color-scheme: dark;
+    --color-fundo: #111316;
+    --color-superficie: #1a1d22;
+    --color-borda: #2c3038;
+    --color-borda-campo: #80858f;
+    --color-principal: #eceef1;
+    --color-suave: #a8adb6;
+    --color-marca: #93c4e6;
+    --color-sobre-marca: #0b1b28;
+    --color-nome: #93c4e6;
+    --color-sucesso: #bfe0b4;
+    --color-sucesso-fundo: #213421;
+    --color-erro: #ffa595;
+    --color-foco: #93c4e6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:has(#tema:checked) {
+      color-scheme: light;
+      --color-fundo: #f6f6f3;
+      --color-superficie: #ffffff;
+      --color-borda: #e4e3dd;
+      --color-borda-campo: #7a786f;
+      --color-principal: #1d2024;
+      --color-suave: #595d65;
+      --color-marca: #1c4a73;
+      --color-sobre-marca: #ffffff;
+      --color-nome: #9a4b26;
+      --color-sucesso: #27602f;
+      --color-sucesso-fundo: #e3f0df;
+      --color-erro: #a8261c;
+      --color-foco: #1c4a73;
+    }
+  }
+
   h1 {
     font-size: var(--text-3xl);
     line-height: var(--text-3xl--line-height);

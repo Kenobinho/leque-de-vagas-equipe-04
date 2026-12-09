@@ -15,6 +15,13 @@ export default function Cabecalho() {
           <MenuLink href="/empresas">Empresas</MenuLink>
           <MenuLink href="/painel">Painel</MenuLink>
           <MenuLink href="/entrar">Entrar</MenuLink>
+          <label className="grid size-9 cursor-pointer place-items-center rounded-md text-suave hover:text-principal has-focus-visible:outline-2 has-focus-visible:outline-foco">
+            <input id="tema" type="checkbox" className="sr-only" aria-label="Inverter tema claro e escuro" />
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" />
+            </svg>
+          </label>
         </nav>
       </div>
     </header>
