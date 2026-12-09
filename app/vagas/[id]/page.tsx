@@ -35,7 +35,7 @@ export default async function PaginaDaVaga({ params }: Props) {
   }
 
   return (
-    <section className="space-y-6">
+    <section className="mx-auto max-w-3xl space-y-6">
       <Link href="/vagas" className="inline-block text-sm text-suave hover:text-principal">
         ← Voltar para listagem
       </Link>

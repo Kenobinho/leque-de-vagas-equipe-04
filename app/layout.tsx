@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="pt-BR">
       <body className="min-h-screen bg-fundo text-principal antialiased">
         <Cabecalho />
-        <main className="mx-auto max-w-3xl px-4 py-8">{children}</main>
+        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
         <Rodape />
       </body>
     </html>
