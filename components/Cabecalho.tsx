@@ -9,8 +9,8 @@ export default function Cabecalho() {
           Leque de Vagas
         </Link>
 
-        <div className="flex flex-wrap items-center gap-1">
-        <nav className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap items-center gap-0.5 sm:gap-1">
+        <nav className="flex flex-wrap gap-0.5 sm:gap-1">
           <MenuLink href="/">Início</MenuLink>
           <MenuLink href="/vagas">Vagas</MenuLink>
           <MenuLink href="/empresas">Empresas</MenuLink>

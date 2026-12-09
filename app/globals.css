@@ -441,6 +441,7 @@
     margin-bottom: 4px;
   }
   .filtros-titulo-principal {
+    margin: 0;
     font-size: 1.125rem;
     font-weight: 800;
     color: var(--color-principal);
