@@ -16,7 +16,8 @@ export default function MenuLink({ href, children }: MenuLinkProps) {
   return (
     <Link
       href={href}
-      className={ativo ? "font-bold text-blue-600 underline" : "text-gray-600 hover:text-gray-900"}
+      aria-current={ativo ? "page" : undefined}
+      className="rounded-md px-3 py-2 text-sm font-semibold text-suave transition-colors hover:text-principal aria-[current=page]:bg-fundo aria-[current=page]:text-marca"
     >
       {children}
     </Link>

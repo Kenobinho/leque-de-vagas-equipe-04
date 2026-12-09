@@ -3,15 +3,20 @@ import MenuLink from "./MenuLink";
 
 export default function Cabecalho() {
   return (
-    <header className="flex justify-between items-center p-6 bg-gray-50 border-b border-gray-200">
-      <Link href="/" className="text-xl font-bold text-gray-800 hover:text-blue-600">
-        Leque de Vagas
-      </Link>
-      
-      <nav className="flex gap-6">
-        <MenuLink href="/">Início</MenuLink>
-        <MenuLink href="/vagas">Vagas</MenuLink>
-      </nav>
+    <header className="border-t-[3px] border-b border-t-marca border-b-borda bg-superficie">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <Link href="/" className="text-lg font-extrabold tracking-tight">
+          Leque de Vagas
+        </Link>
+
+        <nav className="flex flex-wrap gap-1">
+          <MenuLink href="/">Início</MenuLink>
+          <MenuLink href="/vagas">Vagas</MenuLink>
+          <MenuLink href="/empresas">Empresas</MenuLink>
+          <MenuLink href="/painel">Painel</MenuLink>
+          <MenuLink href="/entrar">Entrar</MenuLink>
+        </nav>
+      </div>
     </header>
   );
 }

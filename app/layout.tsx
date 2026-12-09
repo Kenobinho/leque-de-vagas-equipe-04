@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import Cabecalho from "@/components/Cabecalho";
 import Rodape from "@/components/Rodape";
+
+const manrope = Manrope({ subsets: ["latin"], variable: "--fonte-manrope" });
 
 export const metadata: Metadata = {
   title: "Leque de Vagas",
@@ -14,8 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body className="min-h-screen bg-fundo text-principal antialiased">
+    <html lang="pt-BR" className={manrope.variable}>
+      <body className="min-h-screen bg-fundo font-sans text-principal antialiased">
         <Cabecalho />
         <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
         <Rodape />

@@ -44,3 +44,23 @@ Um componente é uma partícula de código que é integrada ao sistema, de acord
 
 - As vagas são buscadas externamente via `lib/api.ts` com `revalidate: 60` (ISR).
 - **No pior caso, uma vaga nova leva até 60 segundos para aparecer no site publicado** após ser adicionada na fonte de dados (o próximo acesso depois desse intervalo dispara a revalidação em segundo plano).
+
+## 🎨 O design do projeto
+
+As cores são tokens no `@theme` do `app/globals.css`. Nenhum componente novo escreve cor à mão. A fonte é a Manrope.
+
+| Token | Para que serve | Claro | Escuro |
+| :---- | :------------- | :---- | :----- |
+| `fundo` | fundo da página | `#f6f6f3` | `#111316` |
+| `superficie` | cartões, cabeçalho e campos | `#ffffff` | `#1a1d22` |
+| `borda` | divisões e contorno de cartão | `#e4e3dd` | `#2c3038` |
+| `borda-campo` | contorno de campo e botão secundário | `#7a786f` | `#80858f` |
+| `principal` | texto | `#1d2024` | `#eceef1` |
+| `suave` | texto de apoio | `#595d65` | `#a8adb6` |
+| `marca` | o que se clica | `#1c4a73` | `#93c4e6` |
+| `sobre-marca` | texto em cima da marca | `#ffffff` | `#0b1b28` |
+| `nome` | nome de empresa | `#9a4b26` | `#93c4e6` |
+| `sucesso` | aceita iniciante e salvo | `#27602f` | `#bfe0b4` |
+| `sucesso-fundo` | fundo do sucesso | `#e3f0df` | `#213421` |
+| `erro` | erro e apagar | `#a8261c` | `#ffa595` |
+| `foco` | anel de foco | `#1c4a73` | `#93c4e6` |

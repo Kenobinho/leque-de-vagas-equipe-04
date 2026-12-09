@@ -2,16 +2,23 @@
 
 /* ---------- os tokens ---------- */
 @theme {
-  --color-fundo: #ffffff;
-  --color-superficie: #f4f4f5;
-  --color-borda: #e4e4e7;
-  --color-borda-campo: #71717a;
-  --color-principal: #18181b;
-  --color-suave: #52525b;
-  --color-sucesso: #166534;
-  --color-sucesso-fundo: #dcfce7;
-  --color-erro: #be123c;
-  --color-foco: #6d28d9;
+  --color-fundo: #f6f6f3;
+  --color-superficie: #ffffff;
+  --color-borda: #e4e3dd;
+  --color-borda-campo: #7a786f;
+  --color-principal: #1d2024;
+  --color-suave: #595d65;
+  --color-marca: #1c4a73;
+  --color-sobre-marca: #ffffff;
+  --color-nome: #9a4b26;
+  --color-sucesso: #27602f;
+  --color-sucesso-fundo: #e3f0df;
+  --color-erro: #a8261c;
+  --color-foco: #1c4a73;
+}
+
+@theme inline {
+  --font-sans: var(--fonte-manrope), system-ui, sans-serif;
 }
 
 @layer base {
@@ -21,16 +28,19 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-fundo: #09090b;
-      --color-superficie: #18181b;
-      --color-borda: #27272a;
-      --color-borda-campo: #71717a;
-      --color-principal: #fafafa;
-      --color-suave: #a1a1aa;
-      --color-sucesso: #bbf7d0;
-      --color-sucesso-fundo: #14532d;
-      --color-erro: #fda4af;
-      --color-foco: #a78bfa;
+      --color-fundo: #111316;
+      --color-superficie: #1a1d22;
+      --color-borda: #2c3038;
+      --color-borda-campo: #80858f;
+      --color-principal: #eceef1;
+      --color-suave: #a8adb6;
+      --color-marca: #93c4e6;
+      --color-sobre-marca: #0b1b28;
+      --color-nome: #93c4e6;
+      --color-sucesso: #bfe0b4;
+      --color-sucesso-fundo: #213421;
+      --color-erro: #ffa595;
+      --color-foco: #93c4e6;
     }
   }
 
@@ -62,6 +72,43 @@
 }
 
 /* ---------- CSS antigo, em camada até cada frente migrar ---------- */
+/* formulários sem classe: mesmo desenho do Campo */
+@layer base {
+  form:not([class]) {
+    display: grid;
+    gap: --spacing(3);
+    max-width: 28rem;
+  }
+
+  form:not([class]) div {
+    display: grid;
+    gap: --spacing(1);
+  }
+
+  form:not([class]) input:not([type="hidden"], [type="checkbox"]) {
+    border: 1px solid var(--color-borda-campo);
+    border-radius: var(--radius-md);
+    background: var(--color-superficie);
+    padding: --spacing(2.5) --spacing(3);
+  }
+
+  button:not([class]) {
+    justify-self: start;
+    border: 1px solid var(--color-borda-campo);
+    border-radius: var(--radius-md);
+    padding: --spacing(2) --spacing(4);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+  }
+}
+
+/* apagar não pode parecer o botão principal */
+.apagar button {
+  border: 1px solid var(--color-erro);
+  background: transparent;
+  color: var(--color-erro);
+}
+
 @layer components {
   /* Rodapé */
   .rodape {
