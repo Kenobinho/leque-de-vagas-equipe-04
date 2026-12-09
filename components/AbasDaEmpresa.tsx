@@ -40,7 +40,7 @@ export default function AbasDaEmpresa({
             <div
                 role="tablist"
                 aria-label={`Sobre a ${empresa.nome}`}
-                className="my-4 flex gap-2"
+                className="my-4 inline-flex gap-1 rounded-xl border border-borda bg-borda/50 p-1"
                 onKeyDown={aoTeclar}
             >
                 {ABAS.map((nome) => (
@@ -56,7 +56,7 @@ export default function AbasDaEmpresa({
                         aria-controls={`${id}-painel`}
                         tabIndex={aba === nome ? 0 : -1}
                         onClick={() => setAba(nome)}
-                        className="rounded-lg border border-borda px-3.5 py-2 text-suave aria-selected:border-principal aria-selected:font-semibold aria-selected:text-principal"
+                        className="cursor-pointer rounded-lg px-4 py-1.5 text-sm font-semibold text-suave transition aria-selected:bg-superficie aria-selected:text-principal aria-selected:shadow-sm motion-reduce:transition-none"
                     >
                         {rotulos[nome]}
                     </button>
@@ -68,6 +68,7 @@ export default function AbasDaEmpresa({
                 id={`${id}-painel`}
                 aria-labelledby={`${id}-${aba}`}
                 tabIndex={0}
+                className="rounded-md border border-borda bg-superficie px-5 py-3"
             >
                 {aba === "sobre" ? (
                     <>

@@ -14,7 +14,7 @@ export default function FormularioEdicao({ empresa }: { empresa: Empresa }) {
     return (
         <form
             action={acaoDoForm}
-            className="mt-6 grid gap-4 rounded-xl border border-borda bg-superficie p-6"
+            className="mt-6 grid gap-4 rounded-md border border-borda bg-superficie p-6"
         >
             <Campo
                 rotulo="Nome"

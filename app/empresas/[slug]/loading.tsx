@@ -1,7 +1,7 @@
 export default function CarregandoEmpresa() {
     return (
-        <div style={{ padding: "20px" }}>
-            <h2>Carregando...</h2>
+        <div className="mx-auto max-w-3xl motion-safe:animate-pulse">
+            <h2 className="text-suave">Carregando...</h2>
         </div>
     );
 }
