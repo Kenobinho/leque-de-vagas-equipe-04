@@ -110,7 +110,7 @@ export default async function PainelPage() {
             Empresa: <span className="font-bold text-nome">{quem.empresaSlug}</span>
           </p>
 
-          <h3>Gerenciar empresa</h3>
+          <h3 className="mt-8 mb-3 text-lg font-bold">Gerenciar empresa</h3>
 
           <Link
             href={`/empresas/${quem.empresaSlug}/editar`}
@@ -119,7 +119,7 @@ export default async function PainelPage() {
             Editar dados da empresa
           </Link>
 
-          <h3>Minhas vagas</h3>
+          <h3 className="mt-8 mb-3 text-lg font-bold">Minhas vagas</h3>
 
           <Link
             href="/vagas/nova"
@@ -165,7 +165,7 @@ export default async function PainelPage() {
             </ul>
           )}
 
-          <h3>Vagas arquivadas</h3>
+          <h3 className="mt-8 mb-3 text-lg font-bold">Vagas arquivadas</h3>
 
           {vagasArquivadas.length === 0 ? (
             <p>Você não possui vagas arquivadas.</p>
