@@ -1,10 +1,13 @@
-import { listarVagas } from "@/lib/api";
+import { buscarNumeros, listarVagas } from "@/lib/api";
 import MuralDeVagas from "@/components/MuralDeVagas";
 
 export default async function ListagemDeVagas() {
-  const vagas = await listarVagas();
+  const [vagas, numeros] = await Promise.all([
+    listarVagas(),
+    buscarNumeros(),
+  ]);
 
-  return <MuralDeVagas vagas={vagas} />;
+  return <MuralDeVagas vagas={vagas} numeros={numeros} />;
 }
 
 export function ListagemEsqueleto() {

@@ -1,3 +1,4 @@
+import type { Numero } from "@/lib/tipos";
 import Botao from "@/components/ui/Botao";
 
 interface FiltrosProps {
@@ -11,11 +12,32 @@ interface FiltrosProps {
   setNivelSelecionado: (val: string) => void;
   apenasIniciantes: boolean;
   setApenasIniciantes: (val: boolean) => void;
+  numeros?: Numero;
   onLimparFiltros: () => void;
 }
 
 const CLASSE_CHIP =
   "cursor-pointer rounded-full border border-borda-campo bg-fundo px-3 py-1.5 text-xs font-semibold text-principal transition hover:border-marca aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-sobre-marca";
+
+function normalizarChave(texto: string): string {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function obterContagem(
+  mapa: Record<string, number> | undefined,
+  chave: string,
+): number | undefined {
+  if (!mapa) return undefined;
+  if (chave in mapa) return mapa[chave];
+  const alvo = normalizarChave(chave);
+  const encontrada = Object.entries(mapa).find(
+    ([item]) => normalizarChave(item) === alvo,
+  );
+  return encontrada?.[1];
+}
 
 export default function Filtros({
   buscaTexto,
@@ -28,6 +50,7 @@ export default function Filtros({
   setNivelSelecionado,
   apenasIniciantes,
   setApenasIniciantes,
+  numeros,
   onLimparFiltros,
 }: FiltrosProps) {
   const temFiltroAtivo =
@@ -81,7 +104,7 @@ export default function Filtros({
         />
       </div>
 
-      {/* 2. Chips de Área */}
+      {/* 2. Chips de Área (com porArea vindo de GET /numeros) */}
       <div className="space-y-2 border-t border-borda pt-4">
         <h3 className="m-0 text-sm font-bold text-principal">Área</h3>
         <div
@@ -95,23 +118,27 @@ export default function Filtros({
             onClick={() => setAreasSelecionadas([])}
             className={CLASSE_CHIP}
           >
-            Todas
+            Todas{numeros !== undefined ? ` (${numeros.total})` : ""}
           </button>
-          {areasDisponiveis.map((area) => (
-            <button
-              key={area}
-              type="button"
-              aria-pressed={areasSelecionadas.includes(area)}
-              onClick={() => alternarArea(area)}
-              className={CLASSE_CHIP}
-            >
-              {area}
-            </button>
-          ))}
+          {areasDisponiveis.map((area) => {
+            const qtd = obterContagem(numeros?.porArea, area);
+            return (
+              <button
+                key={area}
+                type="button"
+                aria-pressed={areasSelecionadas.includes(area)}
+                onClick={() => alternarArea(area)}
+                className={CLASSE_CHIP}
+              >
+                {area}
+                {qtd !== undefined ? ` (${qtd})` : ""}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* 3. Chips de Senioridade */}
+      {/* 3. Chips de Senioridade (com porSenioridade vindo de GET /numeros) */}
       <div className="space-y-2 border-t border-borda pt-4">
         <h3 className="m-0 text-sm font-bold text-principal">Senioridade</h3>
         <div
@@ -119,21 +146,25 @@ export default function Filtros({
           role="group"
           aria-label="Filtrar por senioridade"
         >
-          {niveisDisponiveis.map((nivel) => (
-            <button
-              key={nivel}
-              type="button"
-              aria-pressed={nivelSelecionado === nivel}
-              onClick={() => alternarNivel(nivel)}
-              className={CLASSE_CHIP}
-            >
-              {nivel}
-            </button>
-          ))}
+          {niveisDisponiveis.map((nivel) => {
+            const qtd = obterContagem(numeros?.porSenioridade, nivel);
+            return (
+              <button
+                key={nivel}
+                type="button"
+                aria-pressed={nivelSelecionado === nivel}
+                onClick={() => alternarNivel(nivel)}
+                className={CLASSE_CHIP}
+              >
+                {nivel}
+                {qtd !== undefined ? ` (${qtd})` : ""}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* 4. Chip de Aceita iniciante */}
+      {/* 4. Chip de Aceita iniciante (com aceitamIniciante vindo de GET /numeros) */}
       <div className="space-y-2 border-t border-borda pt-4">
         <h3 className="m-0 text-sm font-bold text-principal">Experiência</h3>
         <div className="flex flex-wrap gap-2">
@@ -144,6 +175,7 @@ export default function Filtros({
             className={CLASSE_CHIP}
           >
             Aceita quem está começando
+            {numeros !== undefined ? ` (${numeros.aceitamIniciante})` : ""}
           </button>
         </div>
       </div>

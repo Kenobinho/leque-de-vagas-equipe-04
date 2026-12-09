@@ -4,6 +4,7 @@ Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está 
 
 - **No ar:** https://leque-de-vagas-equipe-04.vercel.app
 - **Os dados:** API do Leque de Vagas (`https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04`)
+- **Documentação da API:** https://aulas.umlequedetecnologia.com.br/material/introducao-nextjs/projeto/api.html
 
 ## A equipe
 

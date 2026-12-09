@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Vaga } from "@/lib/tipos";
+import type { Numero, Vaga } from "@/lib/tipos";
 import Botao from "@/components/ui/Botao";
 import { LISTA_ENTRADA } from "@/components/ui/movimento";
 import Filtros from "./Filtros";
@@ -9,6 +9,7 @@ import CardDeVaga from "./CardDeVaga";
 
 interface MuralDeVagasProps {
   vagas: Vaga[];
+  numeros?: Numero;
 }
 
 const AREAS_PADRAO = ["Front-end", "Back-end", "Dados", "QA", "Design"];
@@ -21,7 +22,7 @@ function normalizar(texto: string): string {
     .toLowerCase();
 }
 
-export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
+export default function MuralDeVagas({ vagas, numeros }: MuralDeVagasProps) {
   const [buscaTexto, setBuscaTexto] = useState<string>("");
   const [areasSelecionadas, setAreasSelecionadas] = useState<string[]>([]);
   const [nivelSelecionado, setNivelSelecionado] = useState<string>("");
@@ -99,6 +100,7 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
         setNivelSelecionado={setNivelSelecionado}
         apenasIniciantes={apenasIniciantes}
         setApenasIniciantes={setApenasIniciantes}
+        numeros={numeros}
         onLimparFiltros={limparFiltros}
       />
 
