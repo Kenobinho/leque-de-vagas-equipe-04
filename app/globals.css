@@ -660,7 +660,7 @@
   font-weight: 600;
   color: var(--color-principal);
   background-color: var(--color-superficie);
-  border: 1px solid var(--color-borda);
+  border: 1px solid var(--color-borda-campo);
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s ease;
