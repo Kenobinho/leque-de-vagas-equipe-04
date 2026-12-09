@@ -3,6 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Vaga } from "@/lib/tipos";
+import { arquivar } from "@/app/vagas/acoes";
+import BotaoDeEnviar from "@/components/BotaoDeEnviar";
 import Filtros from "./Filtros";
 
 interface MuralDeVagasProps {
@@ -140,14 +142,18 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
             </div>
           ) : (
             visiveis.map((vaga) => (
-              <Link
+              <article
                 key={vaga.id}
-                href={`/vagas/${vaga.id}`}
-                className="group block rounded-xl border border-zinc-800 bg-zinc-900 p-5 no-underline shadow-md transition-all hover:border-zinc-600"
+                className="group rounded-xl border border-zinc-800 bg-zinc-900 p-5 shadow-md transition-all hover:border-zinc-600"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h2 className="m-0 text-xl font-bold text-white transition-colors group-hover:text-blue-400">
-                    {vaga.titulo}
+                  <h2 className="m-0 text-xl font-bold text-white">
+                    <Link
+                      href={`/vagas/${vaga.id}`}
+                      className="text-white no-underline transition-colors hover:text-blue-400"
+                    >
+                      {vaga.titulo}
+                    </Link>
                   </h2>
                   {vaga.aceitaIniciante && (
                     <span className="shrink-0 rounded-full border border-emerald-800/50 bg-emerald-950/40 px-2.5 py-0.5 text-xs text-emerald-400">
@@ -163,15 +169,21 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
                   · {vaga.area} · {vaga.senioridade} · {vaga.local}
                 </p>
 
-                {vaga.publicadaEm && (
-                  <div className="mt-4 flex items-center justify-between border-t border-zinc-800/60 pt-3">
-                    <span className="font-mono text-xs text-zinc-400">
-                      Publicada em{" "}
-                      {new Date(vaga.publicadaEm).toLocaleDateString("pt-BR")}
-                    </span>
-                  </div>
-                )}
-              </Link>
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/60 pt-3">
+                  <span className="font-mono text-xs text-zinc-400">
+                    {vaga.publicadaEm
+                      ? `Publicada em ${new Date(vaga.publicadaEm).toLocaleDateString("pt-BR")}`
+                      : ""}
+                  </span>
+
+                  <form action={arquivar}>
+                    <input type="hidden" name="id" value={vaga.id} />
+                    <BotaoDeEnviar enviando="Arquivando…">
+                      Arquivar
+                    </BotaoDeEnviar>
+                  </form>
+                </div>
+              </article>
             ))
           )}
         </div>

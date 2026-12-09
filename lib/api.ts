@@ -72,6 +72,11 @@ export async function apagarVaga(id: string) {
   return gravar<null>("DELETE", `/vagas/${encodeURIComponent(id)}`);
 }
 
+/** (frente 4) PATCH, e não PUT: só um campo muda, e a vaga continua inteira na API. */
+export async function arquivarVaga(id: string) {
+  return gravar<Vaga>("PATCH", `/vagas/${encodeURIComponent(id)}`, { arquivada: true });
+}
+
 /** (aula 10 · frente 1) O caminho de volta: o mesmo PATCH, com false. */
 export async function desarquivarVaga(id: string) {
   return gravar<Vaga>("PATCH", `/vagas/${encodeURIComponent(id)}`, { arquivada: false });
