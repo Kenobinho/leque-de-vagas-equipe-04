@@ -3,7 +3,9 @@
 Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está migrando de carreira filtra as que aceitam iniciante e se candidata ali mesmo. Projeto do curso Introdução ao Next.js (NickDev, 2026.2).
 
 - **No ar:** https://SEU-PROJETO.vercel.app
+- **Equipe na API:** `leque-de-vagas-equipe-04`
 - **Os dados:** API do Leque de Vagas (`https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04`)
+- **Documentação da API:** https://aulas.umlequedetecnologia.com.br/material/introducao-nextjs/projeto/api.html
 
 ## A equipe
 
