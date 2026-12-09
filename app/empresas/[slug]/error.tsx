@@ -1,6 +1,5 @@
 "use client";
 
-
 export default function ErroDaEmpresa({
     reset,
 }: {
@@ -8,21 +7,13 @@ export default function ErroDaEmpresa({
     reset: () => void;
 }) {
     return (
-        <main style={{ padding: "32px 16px", maxWidth: "768px", margin: "0 auto" }}>
-            <h1> Não foi possível carregar os dados da empresa</h1>
-            <p> O servidor não respondeu corretamente.</p>
+        <main className="mx-auto max-w-3xl px-4 py-8">
+            <h1>Não foi possível carregar os dados da empresa</h1>
+            <p className="text-suave">O servidor não respondeu corretamente.</p>
             <button
                 type="button"
                 onClick={reset}
-                style={{
-                    padding: "10px 16px",
-                    backgroundColor: "#3b82f6",
-                    color: "white",
-                    border: "none",
-                    borderRadius: "6px",
-                    cursor: "pointer",
-                    fontWeight: "bold",
-                }}
+                className="rounded-lg bg-principal px-4 py-2 font-medium text-fundo hover:opacity-90"
             >
                 Tentar novamente
             </button>
