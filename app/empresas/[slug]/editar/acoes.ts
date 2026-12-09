@@ -8,11 +8,16 @@ import { usuarioAtual } from "@/lib/sessao";
 import type { Estado } from "@/lib/tipos";
 
 const EsquemaDaEmpresa = z.object({
-  nome: z.string().trim().min(2, "O nome da empresa é obrigatório."),
+  nome: z
+    .string()
+    .trim()
+    .min(2, "O nome da empresa é obrigatório.")
+    .max(80, "O nome da empresa pode ter no máximo 80 caracteres."),
   sobre: z
     .string()
     .trim()
-    .min(10, "A descrição da empresa deve ter pelo menos 10 caracteres."),
+    .min(20, "A descrição da empresa deve ter pelo menos 20 caracteres.")
+    .max(600, "A descrição da empresa pode ter no máximo 600 caracteres."),
   site: z.string().trim().url("O site da empresa deve ser uma URL válida."),
 });
 
