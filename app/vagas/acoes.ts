@@ -21,7 +21,7 @@ export async function desarquivar(dados: FormData) {
   const analise = EsquemaDeArquivar.safeParse(Object.fromEntries(dados));
   if (!analise.success) return;
 
-  const [quem, vaga] = await Promise.all([
+  const [quem, vaga] = await Promise.all([  
     usuarioAtual(),
     buscarVaga(analise.data.id),
   ]);
