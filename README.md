@@ -1,6 +1,6 @@
 # Leque de Vagas · equipe leque-de-vagas-equipe-04
 
-Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está migrando de carreira filtra as que aceitam iniciante e se candidata ali mesmo. Projeto do curso Introdução ao Next.js (NickDev, 2026.2).
+Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está migrando de carreira filtra as que aceitam iniciante e se candidata ali mesmo. Projeto do curso Introdução ao Next.js (NickDev, 2026.2), na disciplina Tecnologia para Front-end Avançado, com a professora Nicoly Almeida.
 
 - **No ar:** https://leque-de-vagas-equipe-04.vercel.app
 - **Os dados:** API do Leque de Vagas (`https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04`)
@@ -60,9 +60,13 @@ As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A
 ## 🏢 Frente 2 · Empresa
 
 - **API da equipe:** `https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04`
-- **Rotas:** `/empresas` (listagem), `/empresas/[slug]` (perfil público com abas acessíveis) e `/empresas/[slug]/editar` (edição restrita).
-- **Decisão técnica:** Removi o link de edição da página pública `/empresas/[slug]` para mantê-la estática (`●`) e igual para todos os visitantes, concentrando a edição no `/painel` e validando `podeEditarEmpresa` em três camadas (`proxy.ts`, página e Server Action antes do Zod).
-- **O que quebrou no caminho:** No Next.js 16, o `matcher` do `proxy.ts` exige que todos os caminhos comecem exatamente com `/` e os `params` dinâmicos precisam de `await` antes de ler o `slug`.
+- **Rotas:** `/empresas` (listagem), `/empresas/[slug]` (perfil público com abas acessíveis), `/empresas/[slug]/editar` (edição restrita) e `GET /api/empresas/[slug]` (a empresa em JSON).
+- **Decisão técnica:** tirei o link de "Editar perfil" da página pública da empresa. A ideia era deixar `/empresas/[slug]` estática (`●`) e igual para todo mundo. Se a página lesse a sessão para mostrar o botão só para o dono, ela viraria dinâmica (`ƒ`) e perderia o cache. Descartei esconder e mostrar o botão conforme quem está logado. A edição ficou concentrada no `/painel`, e a regra `podeEditarEmpresa` é conferida em três lugares: no `proxy.ts`, na página de editar e na Server Action, antes do Zod. Só confiar na tela não bastava, porque a API não tem login e um formulário pode ser mandado com o `slug` de outra empresa.
+- **O que quebrou no caminho:** no Next.js 16, o `matcher` do `proxy.ts` só aceita caminhos que começam com `/`, e os `params` das rotas dinâmicas vêm como Promise, então precisei de `await` antes de ler o `slug`.
+- **O que ficou de fora:** o painel da empresa não mostra o número de candidaturas de cada vaga. A API não manda mais esse número e a função de contar é da frente 3, então preferi não duplicar a função e deixar a escolha anotada.
+- **As regras que a minha frente confere:** só quem fala por uma empresa edita o perfil dela, senão qualquer conta de empresa mudaria os dados de outra; e só o dono da vaga arquiva e apaga a vaga no painel, pelo mesmo motivo. Nas duas, a tela só esconde o botão e quem recusa de verdade é a Server Action, lendo a sessão no servidor.
+- **O que foi mais difícil:** uma parte que me deu dor de cabeça foi resolver os conflitos.
+- **O que ainda não domino:** ainda não entendo direito quando algo roda no servidor e quando roda no navegador do usuário, ou seja, quando usar `"use server"` e quando usar `"use client"`.
 
 ## 🔄 Cache e Atualização dos Dados (Frente 4)
 
