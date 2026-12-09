@@ -50,6 +50,10 @@ export type Candidatura = {
   enviadaEm: string;
 };
 
+export type CandidaturaComVaga = Candidatura & {
+  vaga: Pick<Vaga, "id" | "titulo" | "empresa">;
+};
+
 export type Estado = {
   ok: boolean;
   erros: Record<string, string>;

@@ -1,4 +1,4 @@
-import type { Candidatura, Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
+import type { Candidatura, CandidaturaComVaga, Empresa, Pessoa, Vaga, VagaNova } from "@/lib/tipos";
 
 const API =
   "https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04";
@@ -100,8 +100,7 @@ export async function listarVagasDoAutor(autorId: string): Promise<Vaga[]> {
   return (await ler<Vaga[]>(`/vagas?autor=${encodeURIComponent(autorId)}`, "vagas")) ?? [];
 }
 
-
-/* ─── FRENTE 3 · CANDIDATURAS ──────────────────────────────────────────── */
+/* ─── FRENTE 3 · CANDIDATURAS ───────────────── */
 
 export async function guardarCandidatura(
   vagaId: string,
@@ -114,6 +113,24 @@ export async function guardarCandidatura(
   );
 }
 
+export async function listarCandidaturasDaPessoa(
+  pessoaId: string,
+): Promise<CandidaturaComVaga[]> {
+  return (
+    (await ler<CandidaturaComVaga[]>(
+      `/pessoas/${encodeURIComponent(pessoaId)}/candidaturas`,
+      "candidaturas",
+    )) ?? []
+  );
+}
+
+export async function apagarCandidatura(id: string) {
+  return gravar<null>(
+    "DELETE",
+    `/candidaturas/${encodeURIComponent(id)}`,
+  );
+}
+
 /* ─── O LOGIN ───────────────────────────────────────────────────────────── */
 
 export async function conferirLogin(
@@ -122,6 +139,16 @@ export async function conferirLogin(
 ): Promise<Pessoa | null> {
   const gravou = await gravar<Pessoa>("POST", "/sessoes", { email, senha });
   return gravou.ok ? gravou.dado : null;
+}
+
+export async function cadastrarPessoa(
+  pessoa: {
+    nome: string;
+    email: string;
+    senha: string;
+  },
+) {
+  return gravar<Pessoa>("POST", "/pessoas", pessoa);
 }
 
 /** Sem cache: o papel de alguém pode mudar, e o painel precisa saber no próximo clique. */
