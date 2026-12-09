@@ -19,6 +19,35 @@
 
 @theme inline {
   --font-sans: var(--fonte-manrope), system-ui, sans-serif;
+
+  --animate-entrar: entrar 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms) backwards;
+  --animate-entrar-lista: entrar 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-desenhar: desenhar 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+  --animate-revelar: revelar linear both;
+  --animate-sombra: sombra-cabecalho linear both;
+
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+  @keyframes desenhar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes revelar {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+  @keyframes sombra-cabecalho {
+    to {
+      box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--color-principal) 55%, transparent);
+    }
+  }
 }
 
 @layer base {
@@ -44,7 +73,6 @@
     }
   }
 
-  /* o botão de tema só inverte o que o sistema pediu: sem JavaScript e sem cookie */
   :root:has(#tema:checked) {
     color-scheme: dark;
     --color-fundo: #111316;
@@ -109,7 +137,6 @@
 }
 
 /* ---------- CSS antigo, em camada até cada frente migrar ---------- */
-/* formulários sem classe: mesmo desenho do Campo */
 @layer base {
   form:not([class]) {
     @apply grid max-w-md gap-3;
@@ -128,7 +155,6 @@
   }
 }
 
-/* apagar não pode parecer o botão principal (fora das camadas para vencer o Botao) */
 .apagar button {
   @apply border border-erro bg-transparent text-erro;
 }
@@ -669,4 +695,20 @@
 .mural-vazio-botao:hover {
   background-color: var(--color-borda);
   border-color: var(--color-borda);
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+    body,
+    header,
+    footer {
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease;
+    }
+  }
 }

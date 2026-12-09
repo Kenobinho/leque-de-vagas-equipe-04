@@ -4,6 +4,10 @@ const VARIANTES = {
   primario: "bg-marca text-sobre-marca hover:shadow-lg",
   secundario: "border border-borda-campo hover:bg-superficie hover:shadow-lg",
   perigo: "border border-erro text-erro hover:bg-erro hover:text-fundo",
+  discreto:
+    "border-0! bg-transparent! px-2.5! py-1.5! text-sm text-suave hover:bg-fundo! hover:text-principal hover:translate-y-0! hover:shadow-none!",
+  perigoDiscreto:
+    "border-0! bg-transparent! px-2.5! py-1.5! text-sm text-erro hover:bg-erro/10! hover:text-erro hover:translate-y-0! hover:shadow-none!",
 };
 
 type Props = ComponentProps<"button"> & {

@@ -3,6 +3,7 @@ import { Manrope } from "next/font/google";
 import "./globals.css";
 import Cabecalho from "@/components/Cabecalho";
 import Rodape from "@/components/Rodape";
+import SessaoProvider from "@/components/SessaoProvider";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--fonte-manrope" });
 
@@ -19,9 +20,11 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" className={manrope.variable}>
       <body className="flex min-h-screen flex-col bg-fundo font-sans text-principal antialiased">
-        <Cabecalho />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
-        <Rodape />
+        <SessaoProvider>
+          <Cabecalho />
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+          <Rodape />
+        </SessaoProvider>
       </body>
     </html>
   );

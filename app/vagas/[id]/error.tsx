@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Botao from "@/components/ui/Botao";
 
 export default function ErroDaVaga({
   error,
@@ -15,20 +16,19 @@ export default function ErroDaVaga({
     }, [error]);
 
     return (
-        <div className="p-6 border border-red-800 bg-red-950/30 rounded-md my-8 text-center">
-            <h2 className="text-xl font-bold text-red-400 mb-2">
+        <div
+            role="alert"
+            className="my-8 rounded-md border border-erro bg-erro/10 p-6 text-center"
+        >
+            <h2 className="mb-2 text-xl font-bold text-erro">
                 Ops! Algo deu errado ao carregar esta vaga.
             </h2>
-            <p className="text-zinc-300 mb-4">
+            <p className="mb-4 text-suave">
                 Não foi possível conectar ao servidor ou a conexão caiu.
             </p>
 
             {/* O botão reset() tenta carregar a página novamente sem recarregar tudo */}
-            <button
-                onClick={() => reset()}
-                className="bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-4 rounded transition-colors">
-                Tentar novamente
-            </button>
+            <Botao onClick={() => reset()}>Tentar novamente</Botao>
         </div>
     );
 }

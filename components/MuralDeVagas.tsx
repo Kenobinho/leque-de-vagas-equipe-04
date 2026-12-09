@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Vaga } from "@/lib/tipos";
 import Filtros from "./Filtros";
 import CardDeVaga from "./CardDeVaga";
+import { LISTA_ENTRADA } from "@/components/ui/movimento";
 
 interface MuralDeVagasProps {
   vagas: Vaga[];
@@ -139,7 +140,7 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
               </button>
             </div>
           ) : (
-            <ul className="grid gap-4 lg:grid-cols-2">
+            <ul className={`${LISTA_ENTRADA} grid gap-4 lg:grid-cols-2`}>
               {visiveis.map((vaga) => (
                 <CardDeVaga key={vaga.id} vaga={vaga} />
               ))}
