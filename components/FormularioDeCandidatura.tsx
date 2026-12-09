@@ -57,7 +57,7 @@ export default function FormularioDeCandidatura({
 
   return (
     <form action={formAction}>
-      <h3>Candidatar-se para: {tituloDaVaga}</h3>
+      <h3 className="!mt-0 text-lg font-bold">Candidatar-se para: {tituloDaVaga}</h3>
 
       <div>
         <label htmlFor="habilidade">

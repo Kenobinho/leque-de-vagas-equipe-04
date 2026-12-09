@@ -14,7 +14,7 @@ export default function FormularioEdicao({ empresa }: { empresa: Empresa }) {
     return (
         <form
             action={acaoDoForm}
-            className="mt-6 grid gap-4 rounded-xl border border-borda bg-superficie p-6"
+            className="mt-6 grid gap-4 rounded-md border border-borda bg-superficie p-6"
         >
             <Campo
                 rotulo="Nome"
@@ -43,8 +43,8 @@ export default function FormularioEdicao({ empresa }: { empresa: Empresa }) {
             {estado.mensagem && (
                 <p
                     role="alert"
-                    className={`m-0 rounded-lg px-3 py-2 text-sm ${estado.ok ? "bg-sucesso-fundo text-sucesso" : "text-erro"
-                        }`}
+                    data-ok={estado.ok}
+                    className="m-0 rounded-lg px-3 py-2 text-sm text-erro data-[ok=true]:bg-sucesso-fundo data-[ok=true]:text-sucesso"
                 >
                     {estado.mensagem}
                 </p>
