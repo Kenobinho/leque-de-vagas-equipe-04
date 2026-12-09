@@ -104,37 +104,43 @@ export default async function PainelPage() {
         <h1>Painel da empresa</h1>
 
         <section>
-          <h2>Olá, {quem.nome}!</h2>
-          <p>{quem.email}</p>
-          <p>Empresa: {quem.empresaSlug}</p>
+          <h2 className="mt-0">Olá, {quem.nome}!</h2>
+          <p className="text-suave">{quem.email}</p>
+          <p className="text-suave">
+            Empresa: <span className="font-bold text-nome">{quem.empresaSlug}</span>
+          </p>
 
           <h3>Gerenciar empresa</h3>
 
-          <Link href={`/empresas/${quem.empresaSlug}/editar`}>
+          <Link
+            href={`/empresas/${quem.empresaSlug}/editar`}
+            className="inline-block rounded-md border border-borda-campo px-4 py-2 text-sm font-semibold no-underline transition hover:-translate-y-px hover:shadow-lg motion-reduce:transform-none"
+          >
             Editar dados da empresa
           </Link>
 
           <h3>Minhas vagas</h3>
 
-          <Link href="/vagas/nova">
+          <Link
+            href="/vagas/nova"
+            className="inline-block rounded-md bg-marca px-4 py-2 text-sm font-semibold text-sobre-marca no-underline transition hover:-translate-y-px hover:shadow-lg motion-reduce:transform-none"
+          >
             Publicar nova vaga
           </Link>
 
           {vagasAtivas.length === 0 ? (
             <p>Você ainda não possui vagas ativas.</p>
           ) : (
-            <ul>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {vagasAtivas.map((vaga) => (
-                <li key={vaga.id}>
-                  <h4>{vaga.titulo}</h4>
+                <li key={vaga.id} className="flex flex-col items-start gap-2 rounded-md border border-borda bg-superficie p-4">
+                  <h4 className="font-bold">{vaga.titulo}</h4>
 
-                  <p>Área: {vaga.area}</p>
+                  <p className="m-0 text-sm text-suave">Área: {vaga.area}</p>
 
                   <Link href={`/vagas/${vaga.id}`}>
                     Visualizar vaga
                   </Link>
-
-                  {" | "}
 
                   <Link href={`/vagas/${vaga.id}/editar`}>
                     Editar vaga
@@ -164,12 +170,12 @@ export default async function PainelPage() {
           {vagasArquivadas.length === 0 ? (
             <p>Você não possui vagas arquivadas.</p>
           ) : (
-            <ul>
+            <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {vagasArquivadas.map((vaga) => (
-                <li key={vaga.id}>
-                  <h4>{vaga.titulo}</h4>
+                <li key={vaga.id} className="flex flex-col items-start gap-2 rounded-md border border-borda bg-superficie p-4">
+                  <h4 className="font-bold">{vaga.titulo}</h4>
 
-                  <p>Área: {vaga.area}</p>
+                  <p className="m-0 text-sm text-suave">Área: {vaga.area}</p>
 
                   <Link href={`/vagas/${vaga.id}`}>
                     Visualizar vaga
