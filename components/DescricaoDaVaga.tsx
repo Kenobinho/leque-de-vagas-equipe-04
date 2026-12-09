@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import Botao from "@/components/ui/Botao";
+
 
 export default function DescricaoDaVaga({ texto }: { texto: string }) {
   const [aberta, setAberta] = useState(false);
@@ -13,25 +13,25 @@ export default function DescricaoDaVaga({ texto }: { texto: string }) {
 
   return (
     <div className="space-y-3">
-      <p id={id} className="leading-relaxed">
+      <p id={id} className="m-0 max-w-prose text-lg leading-relaxed">
         {textoVisivel}
       </p>
       {precisaCortar && (
-        <Botao
-          variante="secundario"
+        <button
+          type="button"
           onClick={() => setAberta(!aberta)}
           aria-expanded={aberta}
           aria-controls={id}
-          className="group"
+          className="group inline-flex cursor-pointer items-center gap-1.5 text-sm font-bold text-marca hover:underline"
         >
           {aberta ? "Ver menos" : "Ver mais"}
           <span
             aria-hidden="true"
-            className="inline-block text-xs transition-transform group-aria-expanded:rotate-180"
+            className="inline-block text-[10px] transition-transform motion-reduce:transition-none group-aria-expanded:rotate-180"
           >
             ▼
           </span>
-        </Botao>
+        </button>
       )}
     </div>
   );

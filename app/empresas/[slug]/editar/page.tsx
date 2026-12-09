@@ -28,23 +28,23 @@ export default async function EditarEmpresa({ params }: Props) {
 
     if (!podeEditarEmpresa(quem, slug)) {
         return (
-            <main className="mx-auto max-w-3xl px-4 py-8">
+            <div className="mx-auto max-w-xl">
                 <h1>Acesso negado</h1>
                 <p className="text-erro">
                     Só quem fala pela {empresa.nome} edita este perfil.
                 </p>
                 <Link href={`/empresas/${empresa.slug}`}>Voltar ao perfil</Link>
-            </main>
+            </div>
         );
     }
 
     return (
-        <main className="mx-auto max-w-3xl px-4 py-8">
+        <div className="mx-auto max-w-xl">
             <Link href="/painel" className="text-sm text-suave">
                 ← Voltar ao painel
             </Link>
             <h1>Editar perfil de {empresa.nome}</h1>
             <FormularioEdicao empresa={empresa} />
-        </main>
+        </div>
     );
 }

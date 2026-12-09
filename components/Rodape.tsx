@@ -19,10 +19,10 @@ export default function Rodape() {
             <nav>
                 <ul className="rodape-nav">
                     <li>
-                        <Link href="/" className="rodape-link">Início</Link>
+                        <Link href="/termos" className="rodape-link">Termos de uso</Link>
                     </li>
                     <li>
-                        <Link href="/vagas" className="rodape-link">Vagas</Link>
+                        <Link href="/privacidade" className="rodape-link">Privacidade</Link>
                     </li>
                 </ul>
             </nav>
