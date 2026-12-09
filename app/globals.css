@@ -2,16 +2,52 @@
 
 /* ---------- os tokens ---------- */
 @theme {
-  --color-fundo: #ffffff;
-  --color-superficie: #f4f4f5;
-  --color-borda: #e4e4e7;
-  --color-borda-campo: #71717a;
-  --color-principal: #18181b;
-  --color-suave: #52525b;
-  --color-sucesso: #166534;
-  --color-sucesso-fundo: #dcfce7;
-  --color-erro: #be123c;
-  --color-foco: #6d28d9;
+  --color-fundo: #f6f6f3;
+  --color-superficie: #ffffff;
+  --color-borda: #e4e3dd;
+  --color-borda-campo: #7a786f;
+  --color-principal: #1d2024;
+  --color-suave: #595d65;
+  --color-marca: #1c4a73;
+  --color-sobre-marca: #ffffff;
+  --color-nome: #9a4b26;
+  --color-sucesso: #27602f;
+  --color-sucesso-fundo: #e3f0df;
+  --color-erro: #a8261c;
+  --color-foco: #1c4a73;
+}
+
+@theme inline {
+  --font-sans: var(--fonte-manrope), system-ui, sans-serif;
+
+  --animate-entrar: entrar 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 90ms) backwards;
+  --animate-entrar-lista: entrar 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  --animate-desenhar: desenhar 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
+  --animate-revelar: revelar linear both;
+  --animate-sombra: sombra-cabecalho linear both;
+
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+  @keyframes desenhar {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes revelar {
+    from {
+      opacity: 0;
+      translate: 0 28px;
+    }
+  }
+  @keyframes sombra-cabecalho {
+    to {
+      box-shadow: 0 10px 24px -16px color-mix(in srgb, var(--color-principal) 55%, transparent);
+    }
+  }
 }
 
 @layer base {
@@ -21,16 +57,55 @@
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --color-fundo: #09090b;
-      --color-superficie: #18181b;
-      --color-borda: #27272a;
-      --color-borda-campo: #71717a;
-      --color-principal: #fafafa;
-      --color-suave: #a1a1aa;
-      --color-sucesso: #bbf7d0;
-      --color-sucesso-fundo: #14532d;
-      --color-erro: #fda4af;
-      --color-foco: #a78bfa;
+      --color-fundo: #111316;
+      --color-superficie: #1a1d22;
+      --color-borda: #2c3038;
+      --color-borda-campo: #80858f;
+      --color-principal: #eceef1;
+      --color-suave: #a8adb6;
+      --color-marca: #93c4e6;
+      --color-sobre-marca: #0b1b28;
+      --color-nome: #93c4e6;
+      --color-sucesso: #bfe0b4;
+      --color-sucesso-fundo: #213421;
+      --color-erro: #ffa595;
+      --color-foco: #93c4e6;
+    }
+  }
+
+  :root:has(#tema:checked) {
+    color-scheme: dark;
+    --color-fundo: #111316;
+    --color-superficie: #1a1d22;
+    --color-borda: #2c3038;
+    --color-borda-campo: #80858f;
+    --color-principal: #eceef1;
+    --color-suave: #a8adb6;
+    --color-marca: #93c4e6;
+    --color-sobre-marca: #0b1b28;
+    --color-nome: #93c4e6;
+    --color-sucesso: #bfe0b4;
+    --color-sucesso-fundo: #213421;
+    --color-erro: #ffa595;
+    --color-foco: #93c4e6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:has(#tema:checked) {
+      color-scheme: light;
+      --color-fundo: #f6f6f3;
+      --color-superficie: #ffffff;
+      --color-borda: #e4e3dd;
+      --color-borda-campo: #7a786f;
+      --color-principal: #1d2024;
+      --color-suave: #595d65;
+      --color-marca: #1c4a73;
+      --color-sobre-marca: #ffffff;
+      --color-nome: #9a4b26;
+      --color-sucesso: #27602f;
+      --color-sucesso-fundo: #e3f0df;
+      --color-erro: #a8261c;
+      --color-foco: #1c4a73;
     }
   }
 
@@ -62,12 +137,34 @@
 }
 
 /* ---------- CSS antigo, em camada até cada frente migrar ---------- */
+@layer base {
+  form:not([class]) {
+    @apply grid max-w-md gap-3;
+  }
+
+  form:not([class]) div {
+    @apply grid gap-1;
+  }
+
+  form:not([class]) input:not([type="hidden"], [type="checkbox"]) {
+    @apply rounded-md border border-borda-campo bg-superficie px-3 py-2.5;
+  }
+
+  button:not([class]) {
+    @apply cursor-pointer justify-self-start rounded-md border border-borda-campo px-4 py-2 font-medium;
+  }
+}
+
+.apagar button {
+  @apply border border-erro bg-transparent text-erro;
+}
+
 @layer components {
   /* Rodapé */
   .rodape {
-    background-color: #f9fafb;
-    color: #374151;
-    border-top: 1px solid #e5e7eb;
+    background-color: var(--color-superficie);
+    color: var(--color-suave);
+    border-top: 1px solid var(--color-borda);
     padding: 32px 24px;
     margin-top: auto;
     font-family: inherit;
@@ -89,15 +186,15 @@
   .rodape-marca {
     font-size: 1.25rem;
     font-weight: 700;
-    color: #111827;
+    color: var(--color-principal);
     text-decoration: none;
   }
   .rodape-marca:hover {
-    color: #2563eb;
+    color: var(--color-marca);
   }
   .rodape-descricao {
     font-size: 0.875rem;
-    color: #6b7280;
+    color: var(--color-suave);
     margin-top: 4px;
   }
   .rodape-nav {
@@ -110,17 +207,17 @@
   .rodape-link {
     font-size: 0.875rem;
     font-weight: 500;
-    color: #4b5563;
+    color: var(--color-suave);
     text-decoration: none;
     transition: color 0.2s ease;
   }
   .rodape-link:hover {
-    color: #2563eb;
+    color: var(--color-marca);
     text-decoration: underline;
   }
   .rodape-divisor {
     border: 0;
-    border-top: 1px solid #e5e7eb;
+    border-top: 1px solid var(--color-borda);
     margin: 0;
   }
   .rodape-inferior {
@@ -128,7 +225,7 @@
     justify-content: space-between;
     align-items: center;
     font-size: 0.8125rem;
-    color: #9ca3af;
+    color: var(--color-suave);
     flex-wrap: wrap;
     gap: 8px;
   }
@@ -348,5 +445,21 @@
   .btn-aba-inativo:hover {
     background-color: #374151;
     color: #f3f4f6;
+  }
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+    body,
+    header,
+    footer {
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease;
+    }
   }
 }

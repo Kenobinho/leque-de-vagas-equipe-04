@@ -1,5 +1,5 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, type ComponentProps } from "react";
 import BotaoDeEnviar from "@/components/BotaoDeEnviar";
 import { ESTADO_INICIAL, type Estado } from "@/lib/tipos";
 
@@ -8,11 +8,12 @@ type Props = {
   pergunta: string;
   enviando: string;
   children: React.ReactNode;
+  variante?: ComponentProps<typeof BotaoDeEnviar>["variante"];
 };
 
 /* (aula 10) Apagar não tem volta, então o navegador pergunta antes. O confirm
    é conveniência: a tranca continua na ação, no servidor. */
-export default function BotaoDeApagar({ acao, pergunta, enviando, children }: Props) {
+export default function BotaoDeApagar({ acao, pergunta, enviando, children, variante }: Props) {
   const [estado, acaoDoForm] = useActionState(acao, ESTADO_INICIAL);
   return (
     <form
@@ -22,7 +23,7 @@ export default function BotaoDeApagar({ acao, pergunta, enviando, children }: Pr
         if (!confirm(pergunta)) evento.preventDefault();
       }}
     >
-      <BotaoDeEnviar enviando={enviando}>{children}</BotaoDeEnviar>
+      <BotaoDeEnviar enviando={enviando} variante={variante}>{children}</BotaoDeEnviar>
       {estado.mensagem && (
         <p className="erro" role="alert">
           {estado.mensagem}

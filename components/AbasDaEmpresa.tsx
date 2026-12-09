@@ -1,8 +1,10 @@
 "use client";
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import Link from "next/link";
+import CardDeVaga from "@/components/CardDeVaga";
 import type { Empresa, Vaga } from "@/lib/tipos";
+import BotaoLink from "@/components/ui/BotaoLink";
+import { ENTRAR, LISTA_ENTRADA } from "@/components/ui/movimento";
 
 const ABAS = ["sobre", "vagas"] as const;
 type Aba = (typeof ABAS)[number];
@@ -36,11 +38,11 @@ export default function AbasDaEmpresa({
     }
 
     return (
-        <div>
+        <div className="mt-8">
             <div
                 role="tablist"
                 aria-label={`Sobre a ${empresa.nome}`}
-                className="my-4 flex gap-2"
+                className="inline-flex gap-1 rounded-[10px] border border-borda bg-borda/40 p-1"
                 onKeyDown={aoTeclar}
             >
                 {ABAS.map((nome) => (
@@ -56,7 +58,7 @@ export default function AbasDaEmpresa({
                         aria-controls={`${id}-painel`}
                         tabIndex={aba === nome ? 0 : -1}
                         onClick={() => setAba(nome)}
-                        className="rounded-lg border border-borda px-3.5 py-2 text-suave aria-selected:border-principal aria-selected:font-semibold aria-selected:text-principal"
+                        className="cursor-pointer rounded-[7px] border border-transparent px-4 py-1.5 text-sm font-semibold text-suave transition-all duration-200 ease-out hover:text-principal aria-selected:border-marca/30 aria-selected:bg-superficie aria-selected:text-principal aria-selected:shadow-[0_2px_6px_color-mix(in_srgb,var(--color-principal)_14%,transparent)] motion-reduce:transition-none"
                     >
                         {rotulos[nome]}
                     </button>
@@ -64,28 +66,29 @@ export default function AbasDaEmpresa({
             </div>
 
             <div
+                key={aba}
                 role="tabpanel"
                 id={`${id}-painel`}
                 aria-labelledby={`${id}-${aba}`}
                 tabIndex={0}
+                className={`${ENTRAR} mt-6`}
             >
                 {aba === "sobre" ? (
-                    <>
-                        <p>{empresa.sobre}</p>
-                        <p>
-                            <a href={empresa.site} target="_blank" rel="noopener noreferrer">
-                                {empresa.site}
-                            </a>
-                        </p>
-                    </>
+                    <p className="m-0 max-w-prose text-lg leading-relaxed">{empresa.sobre}</p>
                 ) : vagas.length === 0 ? (
-                    <p className="text-suave">Esta empresa não tem vaga aberta agora.</p>
+                    <div className="rounded-md border border-dashed border-borda-campo p-8 text-center">
+                        <p className="m-0 font-bold">Nenhuma vaga aberta agora</p>
+                        <p className="mt-1 mb-4 text-sm text-suave">
+                            Veja o que as outras empresas estão publicando.
+                        </p>
+                        <BotaoLink href="/vagas" variante="secundario">
+                            Ver todas as vagas
+                        </BotaoLink>
+                    </div>
                 ) : (
-                    <ul className="grid gap-2">
+                    <ul className={`${LISTA_ENTRADA} grid gap-4 sm:grid-cols-2`}>
                         {vagas.map((vaga) => (
-                            <li key={vaga.id}>
-                                <Link href={`/vagas/${vaga.id}`}>{vaga.titulo}</Link>
-                            </li>
+                            <CardDeVaga key={vaga.id} vaga={vaga} semEmpresa />
                         ))}
                     </ul>
                 )}

@@ -15,7 +15,7 @@ interface FiltrosProps {
 }
 
 const CLASSE_CHIP =
-  "cursor-pointer rounded-full border border-borda-campo bg-fundo px-3 py-1.5 text-xs font-medium text-principal transition hover:bg-borda aria-pressed:border-principal aria-pressed:bg-principal aria-pressed:text-fundo";
+  "cursor-pointer rounded-full border border-borda-campo bg-fundo px-3 py-1.5 text-xs font-semibold text-principal transition hover:border-marca aria-pressed:border-marca aria-pressed:bg-marca aria-pressed:text-sobre-marca";
 
 export default function Filtros({
   buscaTexto,
@@ -51,15 +51,15 @@ export default function Filtros({
   return (
     <aside
       aria-label="Filtros de vagas"
-      className="flex flex-col gap-5 rounded-2xl border border-borda bg-superficie p-5"
+      className="flex flex-col gap-5 rounded-md border border-borda bg-superficie p-5"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="m-0 text-lg font-bold text-principal">Filtros</h2>
+        <h2 className="m-0 text-lg font-extrabold text-principal">Filtros</h2>
         {temFiltroAtivo && (
           <Botao
-            variante="secundario"
+            variante="discreto"
             onClick={onLimparFiltros}
-            className="px-3 py-1 text-xs"
+            className="text-xs"
           >
             Limpar
           </Botao>
@@ -77,13 +77,13 @@ export default function Filtros({
           value={buscaTexto}
           onChange={(e) => setBuscaTexto(e.target.value)}
           placeholder="Buscar cargo ou empresa…"
-          className="w-full rounded-lg border border-borda-campo bg-fundo px-3.5 py-2.5 text-sm text-principal placeholder:text-suave"
+          className="w-full rounded-md border border-borda-campo bg-fundo px-3.5 py-2.5 text-sm text-principal placeholder:text-suave"
         />
       </div>
 
       {/* 2. Chips de Área */}
       <div className="space-y-2 border-t border-borda pt-4">
-        <h3 className="m-0 text-sm font-semibold text-principal">Área</h3>
+        <h3 className="m-0 text-sm font-bold text-principal">Área</h3>
         <div
           className="flex flex-wrap gap-2"
           role="group"
@@ -113,9 +113,7 @@ export default function Filtros({
 
       {/* 3. Chips de Senioridade */}
       <div className="space-y-2 border-t border-borda pt-4">
-        <h3 className="m-0 text-sm font-semibold text-principal">
-          Senioridade
-        </h3>
+        <h3 className="m-0 text-sm font-bold text-principal">Senioridade</h3>
         <div
           className="flex flex-wrap gap-2"
           role="group"
@@ -137,9 +135,7 @@ export default function Filtros({
 
       {/* 4. Chip de Aceita iniciante */}
       <div className="space-y-2 border-t border-borda pt-4">
-        <h3 className="m-0 text-sm font-semibold text-principal">
-          Experiência
-        </h3>
+        <h3 className="m-0 text-sm font-bold text-principal">Experiência</h3>
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
@@ -147,7 +143,7 @@ export default function Filtros({
             onClick={() => setApenasIniciantes(!apenasIniciantes)}
             className={CLASSE_CHIP}
           >
-            Aceita iniciantes
+            Aceita quem está começando
           </button>
         </div>
       </div>

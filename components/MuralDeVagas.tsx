@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { Vaga } from "@/lib/tipos";
 import Botao from "@/components/ui/Botao";
+import { LISTA_ENTRADA } from "@/components/ui/movimento";
 import Filtros from "./Filtros";
+import CardDeVaga from "./CardDeVaga";
 
 interface MuralDeVagasProps {
   vagas: Vaga[];
@@ -86,7 +87,7 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
   const aceitamIniciante = visiveis.filter((v) => v.aceitaIniciante).length;
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[280px_minmax(0,1fr)] lg:gap-8">
+    <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
       <Filtros
         buscaTexto={buscaTexto}
         setBuscaTexto={setBuscaTexto}
@@ -110,7 +111,7 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
           <strong className="font-semibold text-principal">
             {visiveis.length}
           </strong>{" "}
-          de {vagas.length} {vagas.length === 1 ? "vaga" : "vagas"} ·{" "}
+          de {vagas.length} {vagas.length === 1 ? "vaga encontrada" : "vagas encontradas"} ·{" "}
           <strong className="font-semibold text-principal">
             {aceitamIniciante}
           </strong>{" "}
@@ -119,7 +120,7 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
 
         <div className="grid gap-4">
           {visiveis.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 rounded-xl border border-borda bg-superficie px-6 py-12 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-md border border-borda bg-superficie px-6 py-12 text-center">
               <p className="m-0 text-lg font-bold text-principal">
                 Nenhuma vaga encontrada
               </p>
@@ -136,44 +137,11 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
               </Botao>
             </div>
           ) : (
-            visiveis.map((vaga) => (
-              <article
-                key={vaga.id}
-                className="rounded-xl border border-borda bg-superficie p-5 transition-colors hover:border-borda-campo"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <h2 className="m-0 text-xl font-bold text-principal">
-                    <Link
-                      href={`/vagas/${vaga.id}`}
-                      className="text-principal no-underline hover:underline"
-                    >
-                      {vaga.titulo}
-                    </Link>
-                  </h2>
-                  {vaga.aceitaIniciante && (
-                    <span className="shrink-0 rounded-full bg-sucesso-fundo px-3 py-1 text-xs font-medium text-sucesso">
-                      Aceita iniciantes
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-2 mb-0 flex flex-wrap items-center gap-2 text-sm text-suave">
-                  <strong className="font-medium text-principal">
-                    {vaga.empresa}
-                  </strong>
-                  · {vaga.area} · {vaga.senioridade} · {vaga.local}
-                </p>
-
-                {vaga.publicadaEm && (
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-borda pt-3">
-                    <span className="font-mono text-xs text-suave">
-                      Publicada em{" "}
-                      {new Date(vaga.publicadaEm).toLocaleDateString("pt-BR")}
-                    </span>
-                  </div>
-                )}
-              </article>
-            ))
+            <ul className={`${LISTA_ENTRADA} m-0 grid list-none gap-4 p-0 lg:grid-cols-2`}>
+              {visiveis.map((vaga) => (
+                <CardDeVaga key={vaga.id} vaga={vaga} />
+              ))}
+            </ul>
           )}
         </div>
       </div>

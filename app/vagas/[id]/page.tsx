@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { listarVagas, buscarVaga } from "@/lib/api";
+import { listarVagas, buscarVaga, buscarEmpresa } from "@/lib/api";
 import DescricaoDaVaga from "@/components/DescricaoDaVaga";
 import BotaoCopiarLink from "@/components/BotaoCopiarLink";
 import FormularioDeCandidatura from "@/components/FormularioDeCandidatura";
+import Seta from "@/components/Seta";
+import { ENTRAR } from "@/components/ui/movimento";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -27,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const CHIP = "rounded-sm border border-borda bg-superficie px-2 py-1";
+
 export default async function PaginaDaVaga({ params }: Props) {
   const { id } = await params;
   const vaga = await buscarVaga(id);
@@ -35,49 +39,75 @@ export default async function PaginaDaVaga({ params }: Props) {
     notFound();
   }
 
+  const empresa = await buscarEmpresa(vaga.empresaSlug);
+  const publicada = new Date(vaga.publicadaEm).toLocaleDateString("pt-BR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
-    <section className="mx-auto max-w-3xl space-y-6">
-      <Link href="/vagas" className="inline-block text-sm text-suave hover:text-principal">
-        ← Voltar para listagem
+    <section className="mx-auto max-w-5xl">
+      <Link href="/vagas" className="group inline-block text-sm text-suave hover:text-principal">
+        <span aria-hidden="true">←</span> Voltar para as vagas
       </Link>
 
-      <article className="space-y-6 rounded-xl border border-borda bg-superficie p-6">
-        <div className="flex flex-wrap gap-2">
-          <span className="rounded-full border border-borda px-3 py-1 text-xs font-medium text-suave">
-            {vaga.area}
-          </span>
-          <span className="rounded-full border border-borda px-3 py-1 text-xs font-medium text-suave">
-            {vaga.senioridade}
-          </span>
-          {vaga.aceitaIniciante && (
-            <span className="rounded-full bg-sucesso-fundo px-3 py-1 text-xs font-medium text-sucesso">
-              Aceita quem está começando
-            </span>
+      <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_21rem] lg:items-start">
+        <article className={`${ENTRAR} min-w-0`}>
+          <header>
+            <div className="flex items-start justify-between gap-4">
+              <Link
+                href={`/empresas/${vaga.empresaSlug}`}
+                className="text-sm font-bold text-nome no-underline hover:underline"
+              >
+                {vaga.empresa}
+              </Link>
+              <BotaoCopiarLink />
+            </div>
+
+            <h1 className="mt-1 !mb-3 text-3xl font-extrabold tracking-tight text-balance sm:text-4xl">
+              {vaga.titulo}
+            </h1>
+            <p className="m-0 text-suave">
+              {vaga.local} · publicada em {publicada}
+            </p>
+
+            <ul className="mt-4 flex flex-wrap gap-1.5 p-0 text-xs font-semibold text-suave">
+              <li className={`list-none ${CHIP}`}>{vaga.area}</li>
+              <li className={`list-none ${CHIP}`}>{vaga.senioridade}</li>
+              {vaga.aceitaIniciante && (
+                <li className="list-none rounded-sm bg-sucesso-fundo px-2 py-1 text-sucesso">
+                  aceita quem está começando
+                </li>
+              )}
+            </ul>
+          </header>
+
+          <div className="mt-8 border-t border-borda pt-6">
+            <h2 className="!mt-0 text-xl font-extrabold tracking-tight">Sobre a vaga</h2>
+            <DescricaoDaVaga texto={vaga.descricao} />
+          </div>
+        </article>
+
+        <aside className={`${ENTRAR} space-y-4 lg:sticky lg:top-24`} style={{ "--i": 2 } as React.CSSProperties}>
+          <div className="rounded-md border border-borda bg-superficie p-5">
+            <FormularioDeCandidatura tituloDaVaga={vaga.titulo} vagaId={vaga.id} />
+          </div>
+
+          {empresa && (
+            <div className="rounded-md border border-borda p-5 text-sm">
+              <h2 className="!m-0 text-xs font-bold tracking-widest text-suave uppercase">Sobre a empresa</h2>
+              <p className="mt-2 mb-1 font-bold text-nome">{empresa.nome}</p>
+              <p className="mt-0 mb-3 text-suave">
+                {empresa.sobre.length > 150 ? `${empresa.sobre.slice(0, 150).trimEnd()}…` : empresa.sobre}
+              </p>
+              <Link href={`/empresas/${empresa.slug}`} className="group font-bold">
+                Ver a página da empresa <Seta />
+              </Link>
+            </div>
           )}
-        </div>
-
-        <div>
-          <h1>{vaga.titulo}</h1>
-          <p className="text-suave">
-            <strong className="text-principal">{vaga.empresa}</strong> · {vaga.local}
-          </p>
-        </div>
-
-        <div className="border-t border-borda pt-6">
-          <h2>Sobre a vaga</h2>
-          <DescricaoDaVaga texto={vaga.descricao} />
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-borda pt-6">
-          <BotaoCopiarLink />
-        </div>
-
-      
-        <section className="border-t border-borda pt-8 mt-8">
-          <h2 className="text-xl font-bold mb-4">Candidatar-se a esta vaga</h2>
-          <FormularioDeCandidatura tituloDaVaga={vaga.titulo} vagaId={vaga.id} />
-        </section>
-      </article>
+        </aside>
+      </div>
     </section>
   );
 }
