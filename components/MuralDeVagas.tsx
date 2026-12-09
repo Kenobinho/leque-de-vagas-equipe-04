@@ -3,8 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Vaga } from "@/lib/tipos";
-import { arquivar } from "@/app/vagas/acoes";
-import BotaoDeEnviar from "@/components/BotaoDeEnviar";
 import Filtros from "./Filtros";
 
 interface MuralDeVagasProps {
@@ -169,20 +167,14 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
                   · {vaga.area} · {vaga.senioridade} · {vaga.local}
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/60 pt-3">
-                  <span className="font-mono text-xs text-zinc-400">
-                    {vaga.publicadaEm
-                      ? `Publicada em ${new Date(vaga.publicadaEm).toLocaleDateString("pt-BR")}`
-                      : ""}
-                  </span>
-
-                  <form action={arquivar}>
-                    <input type="hidden" name="id" value={vaga.id} />
-                    <BotaoDeEnviar enviando="Arquivando…">
-                      Arquivar
-                    </BotaoDeEnviar>
-                  </form>
-                </div>
+                {vaga.publicadaEm && (
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-zinc-800/60 pt-3">
+                    <span className="font-mono text-xs text-zinc-400">
+                      Publicada em{" "}
+                      {new Date(vaga.publicadaEm).toLocaleDateString("pt-BR")}
+                    </span>
+                  </div>
+                )}
               </article>
             ))
           )}
