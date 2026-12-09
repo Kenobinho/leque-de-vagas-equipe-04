@@ -3,7 +3,7 @@ import type { Vaga } from "@/lib/tipos";
 
 export default function CardDeVaga({ vaga }: { vaga: Vaga }) {
   return (
-    <li className="grid rounded-md border border-borda bg-superficie transition hover:-translate-y-0.5 hover:border-marca hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none">
+    <li className="grid rounded-md border border-borda bg-superficie transition hover:-translate-y-0.5 hover:border-marca hover:shadow-lg motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none">
       <Link href={`/vagas/${vaga.id}`} className="flex flex-col gap-3 p-4 no-underline">
         <span>
           <span className="block text-sm font-bold text-nome">{vaga.empresa}</span>

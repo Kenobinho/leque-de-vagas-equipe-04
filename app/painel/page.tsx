@@ -114,7 +114,7 @@ export default async function PainelPage() {
 
           <Link
             href={`/empresas/${quem.empresaSlug}/editar`}
-            className="inline-block rounded-md border border-borda-campo px-4 py-2 text-sm font-semibold no-underline transition hover:-translate-y-px hover:shadow-lg motion-reduce:transform-none"
+            className="inline-block rounded-md border border-borda-campo px-4 py-2 text-sm font-semibold no-underline transition hover:-translate-y-px hover:shadow-lg motion-reduce:translate-none motion-reduce:scale-none"
           >
             Editar dados da empresa
           </Link>
@@ -123,7 +123,7 @@ export default async function PainelPage() {
 
           <Link
             href="/vagas/nova"
-            className="inline-block rounded-md bg-marca px-4 py-2 text-sm font-semibold text-sobre-marca no-underline transition hover:-translate-y-px hover:shadow-lg motion-reduce:transform-none"
+            className="inline-block rounded-md bg-marca px-4 py-2 text-sm font-semibold text-sobre-marca no-underline transition hover:-translate-y-px hover:shadow-lg motion-reduce:translate-none motion-reduce:scale-none"
           >
             Publicar nova vaga
           </Link>

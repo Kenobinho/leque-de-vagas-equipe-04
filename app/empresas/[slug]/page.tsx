@@ -44,9 +44,9 @@ export default async function PerfilDaEmpresa({ params }: Props) {
     const vagas = todasAsVagas.filter((vaga) => vaga.empresaSlug === empresa.slug);
 
     return (
-        <main className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-3xl">
             <h1 className="text-nome">{empresa.nome}</h1>
             <AbasDaEmpresa empresa={empresa} vagas={vagas} />
-        </main>
+        </div>
     );
 }

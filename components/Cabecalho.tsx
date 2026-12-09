@@ -9,12 +9,14 @@ export default function Cabecalho() {
           Leque de Vagas
         </Link>
 
+        <div className="flex flex-wrap items-center gap-1">
         <nav className="flex flex-wrap gap-1">
           <MenuLink href="/">Início</MenuLink>
           <MenuLink href="/vagas">Vagas</MenuLink>
           <MenuLink href="/empresas">Empresas</MenuLink>
           <MenuLink href="/painel">Painel</MenuLink>
           <MenuLink href="/entrar">Entrar</MenuLink>
+        </nav>
           <label className="grid size-9 cursor-pointer place-items-center rounded-md text-suave hover:text-principal has-focus-visible:outline-2 has-focus-visible:outline-foco">
             <input id="tema" type="checkbox" className="sr-only" aria-label="Inverter tema claro e escuro" />
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
@@ -22,7 +24,7 @@ export default function Cabecalho() {
               <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor" />
             </svg>
           </label>
-        </nav>
+        </div>
       </div>
     </header>
   );

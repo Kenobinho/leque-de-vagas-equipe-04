@@ -18,9 +18,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" className={manrope.variable}>
-      <body className="min-h-screen bg-fundo font-sans text-principal antialiased">
+      <body className="flex min-h-screen flex-col bg-fundo font-sans text-principal antialiased">
         <Cabecalho />
-        <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
         <Rodape />
       </body>
     </html>

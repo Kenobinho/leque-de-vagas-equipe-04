@@ -19,7 +19,7 @@ export default function Botao({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 cursor-pointer rounded-md px-4 py-2 font-semibold transition hover:-translate-y-px active:translate-y-0 active:scale-[.97] motion-reduce:transform-none motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTES[variante]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 cursor-pointer rounded-md px-4 py-2 font-semibold transition hover:-translate-y-px active:translate-y-0 active:scale-[.97] motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTES[variante]} ${className}`}
       {...props}
     />
   );

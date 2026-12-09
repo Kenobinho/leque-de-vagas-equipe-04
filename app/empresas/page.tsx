@@ -13,7 +13,7 @@ export default async function EmpresasPage() {
     ]);
 
     return (
-        <main>
+        <div>
             <h1>Empresas</h1>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {empresas.map((empresa) => {
@@ -24,7 +24,7 @@ export default async function EmpresasPage() {
                     return (
                         <li
                             key={empresa.slug}
-                            className="grid rounded-md border border-borda bg-superficie transition hover:-translate-y-0.5 hover:border-marca hover:shadow-lg motion-reduce:transform-none motion-reduce:transition-none"
+                            className="grid rounded-md border border-borda bg-superficie transition hover:-translate-y-0.5 hover:border-marca hover:shadow-lg motion-reduce:translate-none motion-reduce:scale-none motion-reduce:transition-none"
                         >
                             <Link
                                 href={`/empresas/${empresa.slug}`}
@@ -40,6 +40,6 @@ export default async function EmpresasPage() {
                     );
                 })}
             </ul>
-        </main>
+        </div>
     );
 }
