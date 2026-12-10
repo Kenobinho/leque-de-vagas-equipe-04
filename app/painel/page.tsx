@@ -19,7 +19,7 @@ import {
 } from "@/lib/permissoes";
 
 import { usuarioAtual } from "@/lib/sessao";
-import { retirarCandidatura } from "./acoes";
+import { apagarConta, retirarCandidatura } from "./acoes";
 import type { Vaga } from "@/lib/tipos";
 import Seta from "@/components/Seta";
 import BotaoLink from "@/components/ui/BotaoLink";
@@ -69,6 +69,32 @@ function VazioComAcao({ titulo, texto, href, rotulo }: { titulo: string; texto: 
       <BotaoLink href={href} variante="secundario">
         {rotulo}
       </BotaoLink>
+    </div>
+  );
+}
+
+function SecaoApagarConta() {
+  return (
+    <div className="mt-10 border-t border-borda pt-6">
+      <h2 className={TITULO_DE_SECAO}>
+        Apagar a conta
+      </h2>
+
+      <p className="mt-2 text-sm text-suave">
+        A conta será excluída e suas candidaturas serão apagadas
+        junto. Essa ação não pode ser desfeita.
+      </p>
+
+      <div className="mt-4">
+        <BotaoDeApagar
+          acao={apagarConta}
+          pergunta="Apagar a sua conta? As suas candidaturas vão junto."
+          enviando="Apagando…"
+          variante="perigoDiscreto"
+        >
+          Apagar a minha conta
+        </BotaoDeApagar>
+      </div>
     </div>
   );
 }
@@ -197,6 +223,8 @@ export default async function PainelPage() {
             </div>
           </aside>
         </div>
+        
+        <SecaoApagarConta />
       </section>
     );
   }

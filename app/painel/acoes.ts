@@ -4,15 +4,59 @@ import { updateTag } from "next/cache";
 import { signOut } from "@/auth";
 import {
   apagarCandidatura,
+  apagarPessoa,
   listarCandidaturasDaPessoa,
 } from "@/lib/api";
 import { podeCandidatar } from "@/lib/permissoes";
 import { usuarioAtual } from "@/lib/sessao";
+import type { Estado } from "@/lib/tipos";
 
 export async function sair() {
   await signOut({
     redirectTo: "/entrar",
   });
+}
+
+
+/* Apagar a conta de QUEM ESTÁ NA SESSÃO. */
+export async function apagarConta(
+  estadoAnterior: Estado,
+): Promise<Estado> {
+  const quem = await usuarioAtual();
+
+  if (!quem) {
+    return {
+      ok: false,
+      erros: {},
+      valores: {},
+      mensagem: "Entre para apagar a sua conta.",
+    };
+  }
+
+  // A API responde 409 se a pessoa publicou vagas.
+  const gravou = await apagarPessoa(quem.id);
+
+  if (!gravou.ok) {
+    return {
+      ok: false,
+      erros: {},
+      valores: {},
+      mensagem: gravou.mensagem,
+    };
+  }
+
+  updateTag("candidaturas");
+
+  // Encerra a sessão somente depois da exclusão bem-sucedida.
+  await signOut({
+    redirectTo: "/",
+  });
+
+  return {
+    ok: true,
+    erros: {},
+    valores: {},
+  };
 }
 
 export async function retirarCandidatura(dados: FormData) {

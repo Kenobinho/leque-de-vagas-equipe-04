@@ -141,6 +141,11 @@ export async function apagarCandidatura(id: string) {
   );
 }
 
+/** Apagar a conta. As candidaturas vão junto; quem publicou vaga recebe 409. */
+export async function apagarPessoa(id: string) {
+  return gravar<null>("DELETE", `/pessoas/${encodeURIComponent(id)}`);
+}
+
 /* ─── FRENTE 4 · NÚMEROS ────────────────────────────────────────────────── */
 
 /** A API conta e devolve apenas os totais: nenhuma vaga atravessa a rede para virar contagem. */
