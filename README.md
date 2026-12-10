@@ -12,7 +12,7 @@ Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está 
 | :----------------- | :----------------------- | :-------------------------------------------------------------- |
 | Flávia             | 1 · Vaga                 | A vaga: publicar, editar, apagar, desarquivar                   |
 | Lucas Rodrigues    | 2 · Empresa              | A listagem, a página e o perfil da empresa, o painel da empresa |
-| Colega da Frente 3 | 3 · Pessoa e candidatura | Entrar, cadastro, candidatura, apagar a conta                   |
+| Lucas Aguiar       | 3 · Pessoa e candidatura | Entrar, cadastro, candidatura, apagar a conta                   |
 | Arthur             | 4 · Busca e números      | O mural, os filtros na URL, os números, arquivar, desistir      |
 
 Um componente é uma partícula de código que é integrada ao sistema, de acordo com sua função original, trazendo praticidade e fluidez ao código, além de facilitar o trabalho de refatoração do código, visto que um único componente pode ser usado inúmeras vezes no nosso código sem que precisemos repeti-lo uma única vez. Assim, não precisamos dar 'CTRL + F' para procurar código quebrado que precisa ser corrigido.
@@ -72,6 +72,18 @@ As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A
 - **As regras que a minha frente confere:** só quem fala por uma empresa edita o perfil dela, senão qualquer conta de empresa mudaria os dados de outra; e só o dono da vaga arquiva e apaga a vaga no painel, pelo mesmo motivo. Nas duas, a tela só esconde o botão e quem recusa de verdade é a Server Action, lendo a sessão no servidor.
 - **O que foi mais difícil:** uma parte que me deu dor de cabeça foi resolver os conflitos.
 - **O que ainda não domino:** ainda não entendo direito quando algo roda no servidor e quando roda no navegador do usuário, ou seja, quando usar `"use server"` e quando usar `"use client"`.
+
+## 🧑 Frente 3 · Pessoa e Candidatura
+
+- **O que minha frente contempla:** cadastro de pessoas, login, envio de candidaturas, visualização das próprias candidaturas no painel e exclusão da própria conta.
+- **Cadastro:** implementei um formulário com nome, e-mail, senha e confirmação de senha. Utilizei o Zod para validar os dados antes de enviá-los à API. Também mantive a confirmação de senha apenas para a validação, sem enviá-la no cadastro. Depois que a API confirma o cadastro, a pessoa já é autenticada automaticamente e encaminhada para o painel.
+- **Login:** utilizei o Auth.js com autenticação por credenciais. A validação das credenciais é feita pela API da equipe, e as informações da pessoa autenticada ficam disponíveis por meio da sessão. Assim, não preciso solicitar novamente nome e e-mail quando a pessoa vai realizar uma candidatura.
+- **Candidatura:** decidi utilizar os dados da pessoa que está autenticada para preencher as informações da candidatura. Dessa forma, o nome e o e-mail não ficam disponíveis para edição no formulário de candidatura, evitando que alguém envie uma candidatura com os dados de outra pessoa. O formulário fica responsável por receber as habilidades informadas pela candidata.
+- **Painel da pessoa candidata:** implementei uma área para visualizar os dados da conta e acompanhar as candidaturas realizadas. 
+- **Retirar candidatura:** implementei a possibilidade de a pessoa retirar uma candidatura pelo próprio painel.
+- **Apagar conta:** no Desafio 10, implementei a opção de excluir a própria conta, utilizando o ID obtido pela sessão, e não um ID recebido pelo formulário. A exclusão só encerra a sessão depois que a API confirma a operação. Caso a API retorne um erro, a mensagem é apresentada e a pessoa continua autenticada.
+- **O que foi mais difícil:** entender como conectar o cadastro, o login, a sessão e as candidaturas sem precisar repetir informações ou confiar nos dados enviados pelo navegador. Também precisei compreender melhor a diferença entre o que é executado no servidor e o que depende da interação do usuário no navegador.
+- **O que ainda estou aprendendo:** ainda tenho dúvidas sobre alguns detalhes do funcionamento de Server Components, Client Components, Server Actions e do Auth.js, principalmente sobre como essas partes se comunicam. Foi uma parte do projeto que me ajudou bastante a entender melhor o funcionamento do Next.js.
 
 ## 🔄 Cache e Atualização dos Dados (Frente 4)
 
