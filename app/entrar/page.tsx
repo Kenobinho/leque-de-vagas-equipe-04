@@ -2,7 +2,7 @@ import FormularioDeLogin from "@/components/FormularioDeLogin";
 
 export default function EntrarPage() {
   return (
-    <main>
+    <div>
       <h1>Entrar</h1>
 
       <p>
@@ -11,6 +11,6 @@ export default function EntrarPage() {
       </p>
 
       <FormularioDeLogin />
-    </main>
+    </div>
   );
 }

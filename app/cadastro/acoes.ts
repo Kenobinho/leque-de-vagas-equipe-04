@@ -27,7 +27,11 @@ export async function cadastrar(
     };
   }
 
-  const { confirmarSenha, ...pessoa } = analise.data;
+  const pessoa = {
+    nome: analise.data.nome,
+    email: analise.data.email,
+    senha: analise.data.senha,
+  };
 
   const gravou = await cadastrarPessoa(pessoa);
 
