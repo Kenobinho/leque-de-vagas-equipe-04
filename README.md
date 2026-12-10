@@ -33,7 +33,7 @@ Para entrar, use as contas de exemplo da API (senha `leque1234`): `ana@exemplo.c
 
 ## As regras de negócio
 
-As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A tela usa para decidir o que mostrar e a Server Action usa a mesma função para decidir se faz. A API não tem login: se a ação não conferir, a regra não existe. A tabela completa está no `PERMISSOES.md`.
+As regras de quem pode o quê ficam todas em um arquivo só, o `lib/permissoes.ts`. A tela usa pra decidir o que mostrar e a Server Action usa a mesma função pra decidir se faz. Como a API não tem login, se a ação não conferir a regra não existe. A tabela completa está no `PERMISSOES.md`.
 
 - Só a conta de empresa publica vaga, e sempre pela empresa dela.
 - Só quem publicou a vaga edita, arquiva, desarquiva e apaga.
@@ -48,7 +48,7 @@ As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A
 | `/`                | Estática | `app/page.tsx`                             | Página inicial da plataforma (Home).                            |
 | `/vagas`           | Estática | `app/vagas/page.tsx`                       | Listagem geral com todas as vagas disponíveis.                  |
 | `/vagas/[id]`      | Dinâmica | `app/vagas/[id]/page.tsx`                  | Detalhes de uma vaga específica (ex: `/vagas/1`).               |
-| `/empresas/[slug]` | Dinâmica | `app/empresas/[slug]/page.tsx`             | Perfil corporativo da empresa (ex: `/empresas/tech-solutions`). |
+| `/empresas/[slug]` | Estática | `app/empresas/[slug]/page.tsx`             | Perfil corporativo da empresa (ex: `/empresas/aurora-tech`).    |
 | `/termos`          | Estática | `app/(institucional)/termos/page.tsx`      | Termos e condições de uso da plataforma.                        |
 | `/privacidade`     | Estática | `app/(institucional)/privacidade/page.tsx` | Política de privacidade e conformidade com a LGPD.              |
 
@@ -76,12 +76,12 @@ As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A
 
 - **API da equipe:** `https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04`
 - **Rotas:** `/empresas` (listagem), `/empresas/[slug]` (perfil público com abas acessíveis), `/empresas/[slug]/editar` (edição restrita) e `GET /api/empresas/[slug]` (a empresa em JSON).
-- **Decisão técnica:** tirei o link de "Editar perfil" da página pública da empresa. A ideia era deixar `/empresas/[slug]` estática (`●`) e igual para todo mundo. Se a página lesse a sessão para mostrar o botão só para o dono, ela viraria dinâmica (`ƒ`) e perderia o cache. Descartei esconder e mostrar o botão conforme quem está logado. A edição ficou concentrada no `/painel`, e a regra `podeEditarEmpresa` é conferida em três lugares: no `proxy.ts`, na página de editar e na Server Action, antes do Zod. Só confiar na tela não bastava, porque a API não tem login e um formulário pode ser mandado com o `slug` de outra empresa.
-- **O que quebrou no caminho:** no Next.js 16, o `matcher` do `proxy.ts` só aceita caminhos que começam com `/`, e os `params` das rotas dinâmicas vêm como Promise, então precisei de `await` antes de ler o `slug`.
-- **O que ficou de fora:** o painel da empresa não mostra o número de candidaturas de cada vaga. A API não manda mais esse número e a função de contar é da frente 3, então preferi não duplicar a função e deixar a escolha anotada.
-- **As regras que a minha frente confere:** só quem fala por uma empresa edita o perfil dela, senão qualquer conta de empresa mudaria os dados de outra; e só o dono da vaga arquiva e apaga a vaga no painel, pelo mesmo motivo. Nas duas, a tela só esconde o botão e quem recusa de verdade é a Server Action, lendo a sessão no servidor.
-- **O que foi mais difícil:** uma parte que me deu dor de cabeça foi resolver os conflitos.
-- **O que ainda não domino:** ainda não entendo direito quando algo roda no servidor e quando roda no navegador do usuário, ou seja, quando usar `"use server"` e quando usar `"use client"`.
+- **Decisão técnica:** tirei o botão de editar perfil da página pública da empresa. Eu queria que a `/empresas/[slug]` continuasse estática (`●`), igual pra todo mundo. Se a página lesse a sessão pra mostrar o botão só pro dono, ela virava dinâmica (`ƒ`) e perdia o cache, então descartei essa ideia. O link de editar ficou no painel da empresa e a edição em si é em `/empresas/[slug]/editar`. A regra `podeEditarEmpresa` eu conferi na página de editar e na Server Action, antes do Zod. O `proxy.ts` só garante que quem entra nessa rota está logada. Só esconder na tela não bastava, porque a API não tem login e dava pra mandar o formulário com o `slug` de outra empresa.
+- **O que quebrou no caminho:** no Next.js 16 o `matcher` do `proxy.ts` só aceita caminho que começa com `/`. E o `params` das rotas dinâmicas vem como Promise, aí precisei usar `await` antes de pegar o `slug`.
+- **O que ficou de fora:** o painel da empresa não mostra quantas candidaturas cada vaga tem. A API não manda mais esse número e a função de contar seria da frente 3 (ela nem existe no projeto), então escolhi não duplicar e deixar de fora.
+- **As regras que a minha frente confere:** apenas o responsável da empresa consegue editar o perfil, senão qualquer pessoa com conta de empresa ia conseguir editar as outras pessoas, e somente o dono da vaga consegue deletar e arquivá-la no painel, pelo mesmo motivo. A tela só oculta o botão.
+- **O que foi mais difícil:** a parte mais difícil foi resolver conflito, e durante o projeto aconteceram uns 4. Aí eu tive que ler tudinho e entendi o que era pra ficar e o que era pra sair.
+- **O que ainda não domino:** o tal do `"use server"` e `"use client"`, eu nunca sei quando é necessário um ou outro.
 
 ## 🧑 Frente 3 · Pessoa e Candidatura
 
