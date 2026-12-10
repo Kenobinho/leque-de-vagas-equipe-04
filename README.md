@@ -92,6 +92,8 @@ A Frente 4 entrega o mural de vagas, seus filtros e contagens, além dos fluxos 
 - **Retirar candidatura:** antes do `DELETE`, a ação confirma que a sessão é de pessoa candidata e que a candidatura pertence a ela. A interface pede confirmação e apresenta erros no painel.
 - **Carregamento e cache:** a listagem e as contagens usam `Suspense` com esqueletos próprios. Leituras da API são revalidadas em 60 segundos; após arquivar ou retirar candidatura, as etiquetas correspondentes são atualizadas imediatamente.
 - **Acessibilidade e estilo:** os filtros interativos expõem estado com `aria-pressed`; o mural usa os tokens visuais do projeto com Tailwind 4.
+- **O que foi mais difícil:** manter os filtros sincronizados entre a interface e a URL, de modo que a busca pudesse ser compartilhada e restaurada, enquanto as contagens vinham da API. 
+**O que ainda estou aprendendo:** Tive certa dificuldade com a sintaxe do TS, pois estava aprendendo React com JS. Os tipos, a forma de declarar funções etc; além dos conceitos de Client Component, Server Component, quando usar cada um etc. Ainda não entendo bem como funciona o SSR (Server Side Reendering) porque você disse numa aula que ele "cospe" o HTML, mas ainda assim não vemos as classes e o código HTML se dermos um F12. Confesso que puxo bem mais pro lado do back end rsrs
 
 ## 🎨 O design do projeto
 
