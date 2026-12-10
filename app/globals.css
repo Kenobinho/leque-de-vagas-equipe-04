@@ -39,7 +39,6 @@
   }
   @keyframes revelar {
     from {
-      opacity: 0;
       translate: 0 28px;
     }
   }

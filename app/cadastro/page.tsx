@@ -3,7 +3,7 @@ import FormularioDeCadastro from "@/components/FormularioDeCadastro";
 
 export default function CadastroPage() {
   return (
-    <main>
+    <div>
       <h1>Cadastro</h1>
 
       <p>
@@ -12,6 +12,6 @@ export default function CadastroPage() {
       </p>
 
       <FormularioDeCadastro />
-    </main>
+    </div>
   );
 }

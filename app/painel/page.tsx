@@ -72,24 +72,27 @@ function VazioComAcao({ titulo, texto, href, rotulo }: { titulo: string; texto: 
   );
 }
 
-function SecaoApagarConta() {
+function SecaoApagarConta({
+  texto = "A conta será excluída e suas candidaturas serão apagadas junto. Essa ação não pode ser desfeita.",
+  pergunta = "Apagar a sua conta? As suas candidaturas vão junto.",
+}: {
+  texto?: string;
+  pergunta?: string;
+}) {
   return (
     <div className="mt-10 border-t border-borda pt-6">
       <h2 className={TITULO_DE_SECAO}>
         Apagar a conta
       </h2>
 
-      <p className="mt-2 text-sm text-suave">
-        A conta será excluída e suas candidaturas serão apagadas
-        junto. Essa ação não pode ser desfeita.
-      </p>
+      <p className="mt-2 text-sm text-suave">{texto}</p>
 
       <div className="mt-4">
         <BotaoDeApagar
           acao={apagarConta}
-          pergunta="Apagar a sua conta? As suas candidaturas vão junto."
+          pergunta={pergunta}
           enviando="Apagando…"
-          variante="perigoDiscreto"
+          variante="perigo"
         >
           Apagar a minha conta
         </BotaoDeApagar>
@@ -349,6 +352,13 @@ export default async function PainelPage() {
             </div>
           </div>
         </div>
+
+        {vagas.length === 0 && vagasArquivadas.length === 0 && (
+          <SecaoApagarConta
+            texto="A conta será excluída. Essa ação não pode ser desfeita."
+            pergunta="Apagar a sua conta? Essa ação não pode ser desfeita."
+          />
+        )}
       </section>
     );
   }

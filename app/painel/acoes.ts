@@ -19,9 +19,7 @@ export async function sair() {
 
 
 /* Apagar a conta de QUEM ESTÁ NA SESSÃO. */
-export async function apagarConta(
-  estadoAnterior: Estado,
-): Promise<Estado> {
+export async function apagarConta(): Promise<Estado> {
   const quem = await usuarioAtual();
 
   if (!quem) {
