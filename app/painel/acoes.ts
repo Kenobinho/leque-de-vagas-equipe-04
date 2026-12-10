@@ -59,17 +59,24 @@ export async function apagarConta(
   };
 }
 
-export async function retirarCandidatura(dados: FormData) {
-  const candidaturaId = dados.get("candidaturaId");
+export async function retirarCandidatura(
+  candidaturaId: string,
+  estadoAnterior: Estado,
+): Promise<Estado> {
+  const erro = (mensagem: string): Estado => ({
+    ...estadoAnterior,
+    ok: false,
+    mensagem,
+  });
 
   if (typeof candidaturaId !== "string" || candidaturaId.trim() === "") {
-    return;
+    return erro("Não foi possível identificar essa candidatura.");
   }
 
   const quem = await usuarioAtual();
 
   if (!podeCandidatar(quem)) {
-    return;
+    return erro("Entre com uma conta candidata para retirar a candidatura.");
   }
 
   // Confere se a candidatura realmente pertence à pessoa logada.
@@ -80,14 +87,15 @@ export async function retirarCandidatura(dados: FormData) {
   );
 
   if (!candidaturaExiste) {
-    return;
+    return erro("Essa candidatura não está mais no seu painel.");
   }
 
   const resultado = await apagarCandidatura(candidaturaId);
 
   if (!resultado.ok) {
-    throw new Error("Não foi possível retirar a candidatura.");
+    return erro(resultado.mensagem || "Não foi possível retirar a candidatura.");
   }
 
   updateTag("candidaturas");
+  return { ok: true, erros: {}, valores: {} };
 }

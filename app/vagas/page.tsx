@@ -14,7 +14,7 @@ export default function ListaDeVagas() {
   return (
     <div>
       <div className="mb-8">
-        <p className="text-xs text-suave uppercase tracking-widest font-semibold mb-1">
+        <p className="mb-1 text-xs font-semibold tracking-widest text-suave uppercase">
           Oportunidades Abertas
         </p>
         <h1 className="text-3xl font-extrabold text-principal">Vagas Disponíveis</h1>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import BotaoDeApagar from "@/components/BotaoDeApagar";
 import BotaoDeEnviar from "@/components/BotaoDeEnviar";
-import Botao from "@/components/ui/Botao";
 import { arquivar, desarquivar } from "@/app/vagas/acoes";
 import { apagar } from "@/app/vagas/[id]/editar/acoes";
 
@@ -181,17 +180,14 @@ export default async function PainelPage() {
                           </Link>
                         )}
 
-                        <form action={retirarCandidatura} className="flex">
-                          <input
-                            type="hidden"
-                            name="candidaturaId"
-                            value={candidatura.id}
-                          />
-
-                          <Botao type="submit" variante="perigoDiscreto">
-                            Retirar candidatura
-                          </Botao>
-                        </form>
+                        <BotaoDeApagar
+                          acao={retirarCandidatura.bind(null, candidatura.id)}
+                          pergunta={`Retirar a candidatura para "${vaga ? vaga.titulo : "esta vaga"}"?`}
+                          enviando="Retirando…"
+                          variante="perigoDiscreto"
+                        >
+                          Retirar candidatura
+                        </BotaoDeApagar>
                       </div>
                     </li>
                   );

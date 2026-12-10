@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { Vaga } from "@/lib/tipos";
+import { useSearchParams } from "next/navigation";
+import type { Numero, Vaga } from "@/lib/tipos";
+import Botao from "@/components/ui/Botao";
+import { LISTA_ENTRADA } from "@/components/ui/movimento";
 import Filtros from "./Filtros";
 import CardDeVaga from "./CardDeVaga";
-import { LISTA_ENTRADA } from "@/components/ui/movimento";
 
 interface MuralDeVagasProps {
   vagas: Vaga[];
+  numeros?: Numero;
 }
 
 const AREAS_PADRAO = ["Front-end", "Back-end", "Dados", "QA", "Design"];
@@ -20,21 +22,40 @@ function normalizar(texto: string): string {
     .toLowerCase();
 }
 
-export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
-  // 1. Estados controlados apenas para os campos reais da API:
-  const [buscaTexto, setBuscaTexto] = useState<string>("");
-  const [areasSelecionadas, setAreasSelecionadas] = useState<string[]>([]);
-  const [nivelSelecionado, setNivelSelecionado] = useState<string>("");
-  const [apenasIniciantes, setApenasIniciantes] = useState<boolean>(false);
+export default function MuralDeVagas({ vagas, numeros }: MuralDeVagasProps) {
+  const searchParams = useSearchParams();
+  const buscaTexto = searchParams.get("busca") ?? "";
+  const areasSelecionadas = searchParams.getAll("area");
+  const nivelSelecionado = searchParams.get("senioridade") ?? "";
+  const apenasIniciantes = searchParams.get("iniciante") === "1";
+
+  function atualizarURL(
+    alterar: (params: URLSearchParams) => void,
+    historico: "push" | "replace" = "push",
+  ) {
+    const params = new URLSearchParams(searchParams.toString());
+    alterar(params);
+
+    const url = new URL(window.location.href);
+    url.search = params.toString();
+    const href = url.toString();
+
+    if (historico === "replace") {
+      window.history.replaceState(null, "", href);
+    } else {
+      window.history.pushState(null, "", href);
+    }
+  }
 
   const limparFiltros = () => {
-    setBuscaTexto("");
-    setAreasSelecionadas([]);
-    setNivelSelecionado("");
-    setApenasIniciantes(false);
+    atualizarURL((params) => {
+      params.delete("busca");
+      params.delete("area");
+      params.delete("senioridade");
+      params.delete("iniciante");
+    });
   };
 
-  // Opções derivadas das vagas da API (com fallback padrão caso a lista venha vazia)
   const areasDisponiveis =
     vagas.length > 0
       ? Array.from(new Set(vagas.map((v) => v.area))).sort((a, b) =>
@@ -51,7 +72,6 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
       : niveisDasVagas.some((n) => normalizar(n) === normalizar(nivel)),
   );
 
-  // 2. Estado derivado: filtragem sem diferenciar maiúsculas ou acentos
   const termoNormalizado = normalizar(buscaTexto.trim());
   const areasNormalizadas = areasSelecionadas.map(normalizar);
   const nivelNormalizado = normalizar(nivelSelecionado);
@@ -89,58 +109,81 @@ export default function MuralDeVagas({ vagas }: MuralDeVagasProps) {
   const aceitamIniciante = visiveis.filter((v) => v.aceitaIniciante).length;
 
   return (
-    <div className="mural-grid">
-      {/* Coluna 1: Filtros alinhados com os campos da API */}
+    <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
       <Filtros
         buscaTexto={buscaTexto}
-        setBuscaTexto={setBuscaTexto}
+        setBuscaTexto={(valor) =>
+          atualizarURL(
+            (params) => {
+              if (valor === "") params.delete("busca");
+              else params.set("busca", valor);
+            },
+            "replace",
+          )
+        }
         areasDisponiveis={areasDisponiveis}
         areasSelecionadas={areasSelecionadas}
-        setAreasSelecionadas={setAreasSelecionadas}
+        setAreasSelecionadas={(areas) =>
+          atualizarURL((params) => {
+            params.delete("area");
+            for (const area of areas) params.append("area", area);
+          })
+        }
         niveisDisponiveis={niveisDisponiveis}
         nivelSelecionado={nivelSelecionado}
-        setNivelSelecionado={setNivelSelecionado}
+        setNivelSelecionado={(nivel) =>
+          atualizarURL((params) => {
+            if (nivel === "") params.delete("senioridade");
+            else params.set("senioridade", nivel);
+          })
+        }
         apenasIniciantes={apenasIniciantes}
-        setApenasIniciantes={setApenasIniciantes}
+        setApenasIniciantes={(apenas) =>
+          atualizarURL((params) => {
+            if (apenas) params.set("iniciante", "1");
+            else params.delete("iniciante");
+          })
+        }
+        numeros={numeros}
         onLimparFiltros={limparFiltros}
       />
 
-      {/* Coluna 2: Contagem + Lista de Vagas */}
-      <div className="mural-conteudo">
-        <div
-          className="flex justify-between text-sm text-suave"
+      <div className="flex min-w-0 flex-col gap-4">
+        <p
+          className="m-0 text-sm text-suave"
           aria-live="polite"
+          aria-atomic="true"
         >
-          <p className="m-0">
-            <strong className="font-semibold text-principal">
-              {visiveis.length}
-            </strong>{" "}
-            de {vagas.length} vagas encontradas ·{" "}
-            <strong className="font-semibold text-principal">
-              {aceitamIniciante}
-            </strong>{" "}
-            aceitam quem está começando
-          </p>
-        </div>
+          <strong className="font-semibold text-principal">
+            {visiveis.length}
+          </strong>{" "}
+          de {vagas.length} {vagas.length === 1 ? "vaga encontrada" : "vagas encontradas"} ·{" "}
+          <strong className="font-semibold text-principal">
+            {aceitamIniciante}
+          </strong>{" "}
+          aceitam quem está começando
+        </p>
 
         <div className="grid gap-4">
           {visiveis.length === 0 ? (
-            <div className="mural-vazio">
-              <p className="mural-vazio-titulo">Nenhuma vaga encontrada</p>
-              <p className="mural-vazio-texto">
+            <div className="flex flex-col items-center gap-3 rounded-md border border-borda bg-superficie px-6 py-12 text-center">
+              <p className="m-0 text-lg font-bold text-principal">
+                Nenhuma vaga encontrada
+              </p>
+              <p className="m-0 max-w-md text-sm text-suave">
                 Não encontramos nenhuma vaga com esses filtros. Tente alterar os
                 critérios.
               </p>
-              <button
-                type="button"
+              <Botao
+                variante="secundario"
                 onClick={limparFiltros}
-                className="mural-vazio-botao"
+                className="mt-2"
               >
                 Limpar filtros
-              </button>
+              </Botao>
             </div>
           ) : (
-            <ul className={`${LISTA_ENTRADA} grid gap-4 lg:grid-cols-2`}>
+            <ul className={`${LISTA_ENTRADA} m-0 grid list-none gap-4 p-0 lg:grid-cols-2`}>
               {visiveis.map((vaga) => (
                 <CardDeVaga key={vaga.id} vaga={vaga} />
               ))}
