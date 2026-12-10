@@ -8,12 +8,12 @@ Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está 
 
 ## A equipe
 
-| Pessoa             | Frente                   | O que carrega                                                   |
-| :----------------- | :----------------------- | :-------------------------------------------------------------- |
-| Flávia             | 1 · Vaga                 | A vaga: publicar, editar, apagar, desarquivar                   |
-| Lucas Rodrigues    | 2 · Empresa              | A listagem, a página e o perfil da empresa, o painel da empresa |
-| Lucas Aguiar       | 3 · Pessoa e candidatura | Entrar, cadastro, candidatura, apagar a conta                   |
-| Arthur Vinicio     | 4 · Busca e números      | O mural, os filtros na URL, os números, arquivar, desistir      |
+| Pessoa              | Frente                   | O que carrega                                                   |
+| :------------------ | :----------------------- | :-------------------------------------------------------------- |
+| Flávia Rhuana P. S. | 1 · Vaga                 | A vaga: publicar, editar, apagar, desarquivar                   |
+| Lucas Rodrigues     | 2 · Empresa              | A listagem, a página e o perfil da empresa, o painel da empresa |
+| Lucas Aguiar        | 3 · Pessoa e candidatura | Entrar, cadastro, candidatura, apagar a conta                   |
+| Arthur Vinicio      | 4 · Busca e números      | O mural, os filtros na URL, os números, arquivar, desistir      |
 
 Um componente é uma partícula de código que é integrada ao sistema, de acordo com sua função original, trazendo praticidade e fluidez ao código, além de facilitar o trabalho de refatoração do código, visto que um único componente pode ser usado inúmeras vezes no nosso código sem que precisemos repeti-lo uma única vez. Assim, não precisamos dar 'CTRL + F' para procurar código quebrado que precisa ser corrigido.
 
@@ -58,6 +58,20 @@ As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A
 - **Carregamento (`app/loading.tsx`):** Estado visual de espera (_loading_) enquanto as páginas são renderizadas.
 - **Tratamento de Erros (`app/error.tsx`):** _Error Boundary_ cliente para capturar falhas inesperadas e permitir tentar novamente via botão.
 
+### 💼 Frente 1 · Vaga
+
+- **Rotas e componentes:** `/vagas/[id]` (detalhe estático), `/vagas/nova` (criação), `/vagas/[id]/editar` (edição e exclusão), `FormularioDeVaga`, `CardDeVaga`, `DescricaoDaVaga`, `BotaoCopiarLink` e componentes base em `components/ui/`.
+- **Decisões técnicas:**
+  - Reaproveitei o mesmo `FormularioDeVaga` para criar e editar vagas passando a Server Action e os dados iniciais por props, evitando duplicar campos e regras do `EsquemaDaVaga`.
+  - Mantive `/vagas/[id]` sem ações de edição para continuar estática no build, concentrando edição e exclusão em `/vagas/[id]/editar` e integrando a lista de arquivadas com `desarquivar` no `/painel`.
+  - Como a API não exige token nas rotas de escrita, validei a sessão e o dono da vaga (`podeEditarVaga` / `podeArquivar`) dentro das Server Actions antes de gravar, usando `Promise.all` para buscar usuário e vaga em paralelo e `updateTag("vagas")` para atualizar o cache na hora.
+  - Estruturei os tokens de cor e tema claro/escuro em `@theme` e `@layer base` no `globals.css` (sem JS no alternador de tema, usando `#tema:checked`), isolando o CSS legado das outras telas em `@layer components` para não quebrar o layout durante a migração.
+- **O que quebrou no caminho:** Com `useActionState` no React 19, o checkbox `aceitaIniciante` perdia o estado marcado quando o formulário voltava com erro de validação; resolvi adicionando `key={JSON.stringify(valores)}` no `<form>` para sincronizar os campos com o retorno da ação.
+- **O que ficou em aberto:**
+  - Os campos `area` e `senioridade` no `FormularioDeVaga` ainda são inputs de texto livre em vez de `<select>` com opções padronizadas.
+  - As classes antigas isoladas em `@layer components` no `globals.css` (404, páginas institucionais e perfil da empresa) ainda usam cores fixas em hexadecimal e precisam migrar para os tokens do `@theme`.
+- **O que preciso compreender:** o ciclo interno de invalidação de cache das rotas estáticas quando a aplicação vai para produção. Embora eu já saiba configurar o `generateStaticParams` em `/vagas/[id]` para pré-gerar a página no build e chamar o `updateTag("vagas")` nas Server Actions logo após criar, editar, apagar ou desarquivar uma vaga, ainda quero compreender melhor como o Next.js gerencia essa reconstrução fora do ambiente local — especificamente em que momento a versão antiga é descartada no servidor, como a nova página é regerada sem comprometer o desempenho e de que forma o revalidate de 60 segundos interage com essa limpeza sob demanda para evitar a exibição de dados desatualizados.
+
 ## 🏢 Frente 2 · Empresa
 
 - **API da equipe:** `https://aulas.umlequedetecnologia.com.br/api/leque-de-vagas/equipe/leque-de-vagas-equipe-04`
@@ -81,7 +95,7 @@ As regras de quem pode o quê estão em um arquivo só, o `lib/permissoes.ts`. A
 - **O que foi mais difícil:** entender como conectar o cadastro, o login, a sessão e as candidaturas sem precisar repetir informações ou confiar nos dados enviados pelo navegador. Também precisei compreender melhor a diferença entre o que é executado no servidor e o que depende da interação do usuário no navegador.
 - **O que ainda estou aprendendo:** ainda tenho dúvidas sobre alguns detalhes do funcionamento de Server Components, Client Components, Server Actions e do Auth.js, principalmente sobre como essas partes se comunicam. Foi uma parte do projeto que me ajudou bastante a entender melhor o funcionamento do Next.js.
 
-## 🔍 Frente 4 · Busca e números — Arthur Vinicio
+## 🔍 Frente 4 · Busca e números
 
 - **Mural e filtros:** busca por título ou empresa, área, senioridade e vagas que aceitam iniciantes. A filtragem acontece sobre as vagas já carregadas; a normalização ignora diferenças de maiúsculas e acentos.
 - **Filtros na URL:** `busca`, `area` (repetível), `senioridade` e `iniciante=1` representam o estado do mural. Os links podem ser compartilhados e restaurados; voltar/avançar também recupera as seleções.
