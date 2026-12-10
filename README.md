@@ -17,6 +17,10 @@ Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está 
 
 Um componente é uma partícula de código que é integrada ao sistema, de acordo com sua função original, trazendo praticidade e fluidez ao código, além de facilitar o trabalho de refatoração do código, visto que um único componente pode ser usado inúmeras vezes no nosso código sem que precisemos repeti-lo uma única vez. Assim, não precisamos dar 'CTRL + F' para procurar código quebrado que precisa ser corrigido.
 
+### Frente 4 · Busca e números
+
+- Os filtros do mural ficam na URL: `busca`, `area` (pode aparecer mais de uma vez), `senioridade` e `iniciante=1`. O link pode ser compartilhado e os filtros continuam selecionados ao voltar para a página.
+- A desistência de candidatura pede confirmação e a ação no servidor confere se ela pertence à pessoa conectada antes de apagar.
 ## Rodar na sua máquina
 
 Precisa do Node 20 ou mais novo.

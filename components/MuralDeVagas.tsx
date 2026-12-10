@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
 import type { Numero, Vaga } from "@/lib/tipos";
 import Botao from "@/components/ui/Botao";
 import { LISTA_ENTRADA } from "@/components/ui/movimento";
@@ -23,16 +23,37 @@ function normalizar(texto: string): string {
 }
 
 export default function MuralDeVagas({ vagas, numeros }: MuralDeVagasProps) {
-  const [buscaTexto, setBuscaTexto] = useState<string>("");
-  const [areasSelecionadas, setAreasSelecionadas] = useState<string[]>([]);
-  const [nivelSelecionado, setNivelSelecionado] = useState<string>("");
-  const [apenasIniciantes, setApenasIniciantes] = useState<boolean>(false);
+  const searchParams = useSearchParams();
+  const buscaTexto = searchParams.get("busca") ?? "";
+  const areasSelecionadas = searchParams.getAll("area");
+  const nivelSelecionado = searchParams.get("senioridade") ?? "";
+  const apenasIniciantes = searchParams.get("iniciante") === "1";
+
+  function atualizarURL(
+    alterar: (params: URLSearchParams) => void,
+    historico: "push" | "replace" = "push",
+  ) {
+    const params = new URLSearchParams(searchParams.toString());
+    alterar(params);
+
+    const url = new URL(window.location.href);
+    url.search = params.toString();
+    const href = url.toString();
+
+    if (historico === "replace") {
+      window.history.replaceState(null, "", href);
+    } else {
+      window.history.pushState(null, "", href);
+    }
+  }
 
   const limparFiltros = () => {
-    setBuscaTexto("");
-    setAreasSelecionadas([]);
-    setNivelSelecionado("");
-    setApenasIniciantes(false);
+    atualizarURL((params) => {
+      params.delete("busca");
+      params.delete("area");
+      params.delete("senioridade");
+      params.delete("iniciante");
+    });
   };
 
   const areasDisponiveis =
@@ -91,15 +112,38 @@ export default function MuralDeVagas({ vagas, numeros }: MuralDeVagasProps) {
     <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-[260px_minmax(0,1fr)] lg:gap-8">
       <Filtros
         buscaTexto={buscaTexto}
-        setBuscaTexto={setBuscaTexto}
+        setBuscaTexto={(valor) =>
+          atualizarURL(
+            (params) => {
+              if (valor === "") params.delete("busca");
+              else params.set("busca", valor);
+            },
+            "replace",
+          )
+        }
         areasDisponiveis={areasDisponiveis}
         areasSelecionadas={areasSelecionadas}
-        setAreasSelecionadas={setAreasSelecionadas}
+        setAreasSelecionadas={(areas) =>
+          atualizarURL((params) => {
+            params.delete("area");
+            for (const area of areas) params.append("area", area);
+          })
+        }
         niveisDisponiveis={niveisDisponiveis}
         nivelSelecionado={nivelSelecionado}
-        setNivelSelecionado={setNivelSelecionado}
+        setNivelSelecionado={(nivel) =>
+          atualizarURL((params) => {
+            if (nivel === "") params.delete("senioridade");
+            else params.set("senioridade", nivel);
+          })
+        }
         apenasIniciantes={apenasIniciantes}
-        setApenasIniciantes={setApenasIniciantes}
+        setApenasIniciantes={(apenas) =>
+          atualizarURL((params) => {
+            if (apenas) params.set("iniciante", "1");
+            else params.delete("iniciante");
+          })
+        }
         numeros={numeros}
         onLimparFiltros={limparFiltros}
       />
