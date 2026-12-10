@@ -18,7 +18,7 @@ import {
 } from "@/lib/permissoes";
 
 import { usuarioAtual } from "@/lib/sessao";
-import { retirarCandidatura } from "./acoes";
+import { apagarConta, retirarCandidatura } from "./acoes";
 import type { Vaga } from "@/lib/tipos";
 import Seta from "@/components/Seta";
 import BotaoLink from "@/components/ui/BotaoLink";
@@ -72,6 +72,32 @@ function VazioComAcao({ titulo, texto, href, rotulo }: { titulo: string; texto: 
   );
 }
 
+function SecaoApagarConta() {
+  return (
+    <div className="mt-10 border-t border-borda pt-6">
+      <h2 className={TITULO_DE_SECAO}>
+        Apagar a conta
+      </h2>
+
+      <p className="mt-2 text-sm text-suave">
+        A conta será excluída e suas candidaturas serão apagadas
+        junto. Essa ação não pode ser desfeita.
+      </p>
+
+      <div className="mt-4">
+        <BotaoDeApagar
+          acao={apagarConta}
+          pergunta="Apagar a sua conta? As suas candidaturas vão junto."
+          enviando="Apagando…"
+          variante="perigoDiscreto"
+        >
+          Apagar a minha conta
+        </BotaoDeApagar>
+      </div>
+    </div>
+  );
+}
+
 export default async function PainelPage() {
   const quem = await usuarioAtual();
 
@@ -108,39 +134,64 @@ export default async function PainelPage() {
               />
             ) : (
               <ul className={`${LISTA_ENTRADA} mt-4 divide-y divide-borda border-y border-borda p-0`}>
-                {candidaturas.map((candidatura) => (
-                  <li
-                    key={candidatura.id}
-                    className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4"
-                  >
-                    <div className="min-w-0">
-                      <Link
-                        href={`/vagas/${candidatura.vaga.id}`}
-                        className="font-bold text-principal no-underline hover:underline"
-                      >
-                        {candidatura.vaga.titulo}
-                      </Link>
-                      <p className="m-0 mt-0.5 text-sm text-suave">
-                        <span className="font-semibold text-nome">{candidatura.vaga.empresa}</span> · enviada em{" "}
-                        {data(candidatura.enviadaEm)}
-                      </p>
-                    </div>
+                {candidaturas.map((candidatura) => {
+                  const vaga = candidatura.vaga;
 
-                    <div className="-mx-2.5 flex flex-wrap items-center gap-1 sm:mx-0">
-                      <Link href={`/vagas/${candidatura.vaga.id}`} className={ACAO}>
-                        Ver vaga
-                      </Link>
-                      <BotaoDeApagar
-                        acao={retirarCandidatura.bind(null, candidatura.id)}
-                        pergunta={`Retirar a candidatura para "${candidatura.vaga.titulo}"?`}
-                        enviando="Retirando…"
-                        variante="perigoDiscreto"
-                      >
-                        Retirar candidatura
-                      </BotaoDeApagar>
-                    </div>
-                  </li>
-                ))}
+                  return (
+                    <li
+                      key={candidatura.id}
+                      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4"
+                    >
+                      <div className="min-w-0">
+                        {vaga ? (
+                          <>
+                            <Link
+                              href={`/vagas/${vaga.id}`}
+                              className="font-bold text-principal no-underline hover:underline"
+                            >
+                              {vaga.titulo}
+                            </Link>
+
+                            <p className="m-0 mt-0.5 text-sm text-suave">
+                              <span className="font-semibold text-nome">
+                                {vaga.empresa}
+                              </span>{" "}
+                              · enviada em {data(candidatura.enviadaEm)}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="m-0 font-bold text-suave">
+                              Vaga não disponível
+                            </p>
+
+                            <p className="m-0 mt-0.5 text-sm text-suave">
+                              Esta vaga não está mais disponível. Enviada em{" "}
+                              {data(candidatura.enviadaEm)}
+                            </p>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="-mx-2.5 flex flex-wrap items-center gap-1 sm:mx-0">
+                        {vaga && (
+                          <Link href={`/vagas/${vaga.id}`} className={ACAO}>
+                            Ver vaga
+                          </Link>
+                        )}
+
+                        <BotaoDeApagar
+                          acao={retirarCandidatura.bind(null, candidatura.id)}
+                          pergunta={`Retirar a candidatura para "${vaga ? vaga.titulo : "esta vaga"}"?`}
+                          enviando="Retirando…"
+                          variante="perigoDiscreto"
+                        >
+                          Retirar candidatura
+                        </BotaoDeApagar>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>
@@ -168,6 +219,8 @@ export default async function PainelPage() {
             </div>
           </aside>
         </div>
+        
+        <SecaoApagarConta />
       </section>
     );
   }

@@ -1,5 +1,6 @@
 "use server";
 
+import { signIn } from "@/auth";
 import { cadastrarPessoa } from "@/lib/api";
 import { EsquemaDeCadastro } from "@/lib/esquemas";
 import { porCampo, valoresDe } from "@/lib/formulario";
@@ -39,10 +40,16 @@ export async function cadastrar(
     };
   }
 
+  await signIn("credentials", {
+    email: pessoa.email,
+    senha: pessoa.senha,
+    redirectTo: "/painel",
+  });
+
   return {
     ok: true,
     erros: {},
     valores: {},
-    mensagem: "Cadastro realizado com sucesso! Agora você pode entrar.",
+    mensagem: "Cadastro realizado com sucesso!",
   };
 }
