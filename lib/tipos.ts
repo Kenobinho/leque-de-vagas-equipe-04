@@ -51,7 +51,7 @@ export type Candidatura = {
 };
 
 export type CandidaturaComVaga = Candidatura & {
-  vaga: Pick<Vaga, "id" | "titulo" | "empresa">;
+  vaga: Pick<Vaga, "id" | "titulo" | "empresa"> | null;
 };
 
 export type Numero = {

@@ -109,37 +109,67 @@ export default async function PainelPage() {
               />
             ) : (
               <ul className={`${LISTA_ENTRADA} mt-4 divide-y divide-borda border-y border-borda p-0`}>
-                {candidaturas.map((candidatura) => (
-                  <li
-                    key={candidatura.id}
-                    className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4"
-                  >
-                    <div className="min-w-0">
-                      <Link
-                        href={`/vagas/${candidatura.vaga.id}`}
-                        className="font-bold text-principal no-underline hover:underline"
-                      >
-                        {candidatura.vaga.titulo}
-                      </Link>
-                      <p className="m-0 mt-0.5 text-sm text-suave">
-                        <span className="font-semibold text-nome">{candidatura.vaga.empresa}</span> · enviada em{" "}
-                        {data(candidatura.enviadaEm)}
-                      </p>
-                    </div>
+                {candidaturas.map((candidatura) => {
+                  const vaga = candidatura.vaga;
 
-                    <div className="-mx-2.5 flex flex-wrap items-center gap-1 sm:mx-0">
-                      <Link href={`/vagas/${candidatura.vaga.id}`} className={ACAO}>
-                        Ver vaga
-                      </Link>
-                      <form action={retirarCandidatura} className="flex">
-                        <input type="hidden" name="candidaturaId" value={candidatura.id} />
-                        <Botao type="submit" variante="perigoDiscreto">
-                          Retirar candidatura
-                        </Botao>
-                      </form>
-                    </div>
-                  </li>
-                ))}
+                  return (
+                    <li
+                      key={candidatura.id}
+                      className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4"
+                    >
+                      <div className="min-w-0">
+                        {vaga ? (
+                          <>
+                            <Link
+                              href={`/vagas/${vaga.id}`}
+                              className="font-bold text-principal no-underline hover:underline"
+                            >
+                              {vaga.titulo}
+                            </Link>
+
+                            <p className="m-0 mt-0.5 text-sm text-suave">
+                              <span className="font-semibold text-nome">
+                                {vaga.empresa}
+                              </span>{" "}
+                              · enviada em {data(candidatura.enviadaEm)}
+                            </p>
+                          </>
+                        ) : (
+                          <>
+                            <p className="m-0 font-bold text-suave">
+                              Vaga não disponível
+                            </p>
+
+                            <p className="m-0 mt-0.5 text-sm text-suave">
+                              Esta vaga não está mais disponível. Enviada em{" "}
+                              {data(candidatura.enviadaEm)}
+                            </p>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="-mx-2.5 flex flex-wrap items-center gap-1 sm:mx-0">
+                        {vaga && (
+                          <Link href={`/vagas/${vaga.id}`} className={ACAO}>
+                            Ver vaga
+                          </Link>
+                        )}
+
+                        <form action={retirarCandidatura} className="flex">
+                          <input
+                            type="hidden"
+                            name="candidaturaId"
+                            value={candidatura.id}
+                          />
+
+                          <Botao type="submit" variante="perigoDiscreto">
+                            Retirar candidatura
+                          </Botao>
+                        </form>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </div>
