@@ -13,14 +13,22 @@ Um mural de vagas de entrada em tecnologia. Empresas publicam vagas; quem está 
 | Flávia             | 1 · Vaga                 | A vaga: publicar, editar, apagar, desarquivar                   |
 | Lucas Rodrigues    | 2 · Empresa              | A listagem, a página e o perfil da empresa, o painel da empresa |
 | Lucas Aguiar       | 3 · Pessoa e candidatura | Entrar, cadastro, candidatura, apagar a conta                   |
-| Arthur             | 4 · Busca e números      | O mural, os filtros na URL, os números, arquivar, desistir      |
+| Arthur Vinicio     | 4 · Busca e números      | O mural, os filtros na URL, os números, arquivar, desistir      |
 
 Um componente é uma partícula de código que é integrada ao sistema, de acordo com sua função original, trazendo praticidade e fluidez ao código, além de facilitar o trabalho de refatoração do código, visto que um único componente pode ser usado inúmeras vezes no nosso código sem que precisemos repeti-lo uma única vez. Assim, não precisamos dar 'CTRL + F' para procurar código quebrado que precisa ser corrigido.
 
-### Frente 4 · Busca e números
+### Frente 4 · Busca e números — Arthur Vinicio
 
-- Os filtros do mural ficam na URL: `busca`, `area` (pode aparecer mais de uma vez), `senioridade` e `iniciante=1`. O link pode ser compartilhado e os filtros continuam selecionados ao voltar para a página.
-- A desistência de candidatura pede confirmação e a ação no servidor confere se ela pertence à pessoa conectada antes de apagar.
+A Frente 4 entrega o mural de vagas, seus filtros e contagens, além dos fluxos para arquivar vagas e retirar candidaturas.
+
+- **Mural e filtros:** busca por título ou empresa, área, senioridade e vagas que aceitam iniciantes. A filtragem acontece sobre as vagas já carregadas; a normalização ignora diferenças de maiúsculas e acentos.
+- **Filtros na URL:** `busca`, `area` (repetível), `senioridade` e `iniciante=1` representam o estado do mural. Os links podem ser compartilhados e restaurados; voltar/avançar também recupera as seleções.
+- **Contagens:** `GET /numeros` fornece os totais do catálogo, quantas vagas aceitam iniciantes e as contagens por área e senioridade. A API evita buscar todas as vagas apenas para contar; o mural calcula à parte quantas correspondem aos filtros atuais.
+- **Arquivar e reabrir:** `PATCH` altera apenas `arquivada`, preservando a vaga para que possa ser desarquivada. A ação exige que a pessoa conectada seja a autora da vaga e fica no painel da empresa.
+- **Retirar candidatura:** antes do `DELETE`, a ação confirma que a sessão é de pessoa candidata e que a candidatura pertence a ela. A interface pede confirmação e apresenta erros no painel.
+- **Carregamento e cache:** a listagem e as contagens usam `Suspense` com esqueletos próprios. Leituras da API são revalidadas em 60 segundos; após arquivar ou retirar candidatura, as etiquetas correspondentes são atualizadas imediatamente.
+- **Acessibilidade e estilo:** os filtros interativos expõem estado com `aria-pressed`; o mural usa os tokens visuais do projeto com Tailwind 4.
+
 ## Rodar na sua máquina
 
 Precisa do Node 20 ou mais novo.
